@@ -1,29 +1,41 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { IBM_Plex_Mono, Red_Hat_Display } from "next/font/google";
+import Navbar from "@/components/Navbar";
+import SiteFooter from "@/components/SiteFooter";
+import { PageLoader } from "@/components/page-loader";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const redHatDisplay = Red_Hat_Display({
+  variable: "--font-red-hat-display",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
   subsets: ["latin"],
+  weight: "500",
+  preload: false,
 });
 
 export const metadata: Metadata = {
-  title: "GetRoofX | Coming Soon",
-  description: "GetRoofX is getting ready to make your next roofing project easier. Our new website is coming soon.",
+  metadataBase: new URL("https://getroofx.com"),
+  title: "RoofX | AI-powered roofing CRM and field operations",
+  description:
+    "Keep leads, jobs, crews, and customers moving together in one roofing CRM, from the first call to the final invoice.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${redHatDisplay.variable} ${plexMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <PageLoader />
+        <Navbar />
+        {children}
+        <SiteFooter />
+      </body>
     </html>
   );
 }

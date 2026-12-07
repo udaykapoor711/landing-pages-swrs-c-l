@@ -1,0 +1,20 @@
+{
+  "logo": {
+    "src": "/roofx-logo.svg",
+    "alt": "RoofX home",
+    "href": "/"
+  },
+  "links": [
+    { "label": "Home", "href": "/" },
+    { "label": "Features", "href": "/features" },
+    { "label": "Pricing", "href": "/pricing" },
+    { "label": "FAQs", "href": "/faq" }
+  ],
+  "actions": {
+    "getStarted": {
+      "label": "Get started",
+      "href": "https://crm.getroofx.com/register"
+    },
+    "login": { "label": "Log in", "href": "https://crm.getroofx.com/login" }
+  }
+}

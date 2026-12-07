@@ -1,0 +1,66 @@
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import { HeroCopilotFlow } from "@/components/home/hero-copilot-flow";
+import {
+  HeroStageProvider,
+  HeroStageWord,
+} from "@/components/home/hero-stage";
+import heroContent from "@/data/hero.json";
+import { site } from "@/lib/site";
+
+export default function HomeHero() {
+  const { image, headline, description, action, trust } = heroContent;
+
+  return (
+    <section className="hero" aria-labelledby="hero-title">
+      <div className="hero__panel">
+        <div className="hero__media">
+          <Image
+            src={image.src}
+            alt={image.alt}
+            fill
+            preload
+            sizes="(min-width: 1440px) 1400px, 100vw"
+            className="hero__image"
+          />
+        </div>
+
+        {/* One provider drives both the headline word and the Copilot stage, so they stay in sync. */}
+        <HeroStageProvider>
+          <div className="hero__content">
+            <div className="hero__copy">
+              <h1 className="hero-title hero__title" id="hero-title">
+                <span className="sr-only">{headline.accessibleText}</span>
+                <span aria-hidden="true">
+                  {headline.prefix}{" "}
+                  <span className="text-brand">{headline.highlight}</span>{" "}
+                  {headline.product}{" "}
+                  <span className="hero__title-tail">
+                    {headline.rotatingWordPrefix} <HeroStageWord />
+                  </span>
+                </span>
+              </h1>
+              <p className="hero-lede hero__lede">{description}</p>
+              <div className="hero__actions">
+                <a
+                  className="button button--primary button--lg"
+                  href={site.registerUrl}
+                >
+                  {action.label}
+                  <ArrowUpRight aria-hidden="true" className="button__icon" />
+                </a>
+              </div>
+              <p className="hero__trust">
+                {trust[0]} <span aria-hidden="true">,</span> {trust[1]}
+              </p>
+            </div>
+
+            <div id="roof-copilot" className="hero__preview scroll-mt-24">
+              <HeroCopilotFlow />
+            </div>
+          </div>
+        </HeroStageProvider>
+      </div>
+    </section>
+  );
+}

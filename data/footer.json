@@ -1,0 +1,50 @@
+{
+  "headline": {
+    "firstLine": "One workspace.",
+    "secondLine": "From lead to final invoice."
+  },
+  "action": {
+    "prompt": "Ready to get started?",
+    "label": "Explore RoofX pricing",
+    "href": "/pricing"
+  },
+  "navigation": {
+    "label": "Footer navigation",
+    "groups": [
+      {
+        "title": "Explore",
+        "links": [
+          { "label": "Features", "href": "/features" },
+          { "label": "Pricing", "href": "/pricing" }
+        ]
+      },
+      {
+        "title": "Support",
+        "links": [
+          { "label": "FAQs", "href": "/faq" },
+          { "label": "Contact us", "href": "/contact" }
+        ]
+      },
+      {
+        "title": "Account",
+        "links": [
+          { "label": "Log in", "href": "https://crm.getroofx.com/login" }
+        ]
+      }
+    ]
+  },
+  "logo": {
+    "src": "/roofx-logo.png",
+    "alt": "RoofX home",
+    "href": "/",
+    "width": 2750,
+    "height": 580
+  },
+  "legal": {
+    "copyrightHolder": "RoofX",
+    "links": [
+      { "label": "Privacy policy", "href": "/privacy" },
+      { "label": "Terms of service", "href": "/terms" }
+    ]
+  }
+}
