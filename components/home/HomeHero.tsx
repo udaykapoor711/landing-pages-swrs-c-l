@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { ArrowUpRight, Sparkles } from "lucide-react";
-import { HeroCopilotFlow } from "@/components/home/hero-copilot-flow";
+// Copilot hero visual is on hold until the right-side design is confirmed.
+// import { HeroCopilotFlow } from "@/components/home/hero-copilot-flow";
+import { HeroWorkspace } from "@/components/home/hero-workspace";
 import {
   HeroStageProvider,
   HeroStageWord,
@@ -61,8 +63,13 @@ export default function HomeHero() {
               </p>
             </div>
 
+            {/* Previous hero visual (Roof Copilot chat flow) — kept for when it's confirmed.
             <div id="roof-copilot" className="hero__preview scroll-mt-24">
               <HeroCopilotFlow />
+            </div>
+            */}
+            <div id="roof-copilot" className="hero__preview scroll-mt-24">
+              <HeroWorkspace />
             </div>
           </div>
         </HeroStageProvider>
