@@ -2,7 +2,7 @@ export type FaqItem = { question: string; answer: string }
 export type FaqCategory = { title: string; questions: FaqItem[] }
 
 /**
- * Single source of FAQ content for the /faq page and the homepage FAQ.
+ * Single source of FAQ content for the /faqs page and the homepage FAQ.
  * Keep answers to what the product flows support. Prices, trials, AI
  * vendors, and security certifications need product sign-off first.
  */

@@ -565,8 +565,8 @@ body:has(> :is(.landing-page, .home)) {
   --type-caption: 12px;
 
   /* Safety Orange, rgb(243 112 33): the only accent. Used for CTAs and
-     highlights (heading accents, active states). Text on an orange fill is
-     navy (5.3:1). */
+     highlights (heading accents, active states). Button text on an orange
+     fill is white. */
   --color-navy: #00235a;
   --color-navy-2: #1f3e71;
   --color-action: rgb(243 112 33);
@@ -574,7 +574,7 @@ body:has(> :is(.landing-page, .home)) {
   --color-action-active: var(--color-action);
   --color-action-tint: rgb(243 112 33 / 10%);
   --color-action-text: var(--color-action);
-  --color-on-action: var(--color-navy);
+  --color-on-action: #fff;
   --color-text: #4d4d4d;
   --color-text-muted: #5b6472;
   --color-border: #e5e7eb;

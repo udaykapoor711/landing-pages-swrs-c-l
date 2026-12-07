@@ -38,7 +38,7 @@ export default function HomeFaq() {
             subcontractors, and Roof Copilot / AI.
           </p>
           <Link
-            href="/faq"
+            href="/faqs"
             className="group mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-navy-950 underline decoration-brand decoration-2 underline-offset-4"
           >
             See all questions
@@ -52,6 +52,7 @@ export default function HomeFaq() {
           {homeFaq.map(({ question, answer }, index) => (
             <details
               key={question}
+              name="home-faq"
               open={index === 0}
               className="group rounded-lg border border-navy-900/15 bg-white"
             >

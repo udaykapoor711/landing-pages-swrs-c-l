@@ -1,12 +1,8 @@
 {
-  "headline": {
-    "firstLine": "One workspace.",
-    "secondLine": "From lead to final invoice."
-  },
-  "action": {
-    "prompt": "Ready to get started?",
-    "label": "Explore RoofX pricing",
-    "href": "/pricing"
+  "tagline": "One workspace, from the first lead to the final invoice.",
+  "image": {
+    "src": "/brand/pexels-rstephens-33404248.jpg",
+    "alt": ""
   },
   "navigation": {
     "label": "Footer navigation",
@@ -14,37 +10,58 @@
       {
         "title": "Explore",
         "links": [
-          { "label": "Features", "href": "/features" },
-          { "label": "Pricing", "href": "/pricing" }
+          {
+            "label": "Features",
+            "href": "/features"
+          },
+          {
+            "label": "Pricing",
+            "href": "/pricing"
+          }
         ]
       },
       {
         "title": "Support",
         "links": [
-          { "label": "FAQs", "href": "/faq" },
-          { "label": "Contact us", "href": "/contact" }
+          {
+            "label": "FAQs",
+            "href": "/faqs"
+          },
+          {
+            "label": "Contact us",
+            "href": "/contact"
+          }
         ]
       },
       {
         "title": "Account",
         "links": [
-          { "label": "Log in", "href": "https://crm.getroofx.com/login" }
+          {
+            "label": "Log in",
+            "href": "https://crm.getroofx.com/login"
+          }
         ]
       }
     ]
   },
   "logo": {
-    "src": "/roofx-logo.png",
+    "src": "/roofx-logo-white.svg",
     "alt": "RoofX home",
     "href": "/",
-    "width": 2750,
-    "height": 580
+    "width": 1375,
+    "height": 290
   },
   "legal": {
     "copyrightHolder": "RoofX",
     "links": [
-      { "label": "Privacy policy", "href": "/privacy" },
-      { "label": "Terms of service", "href": "/terms" }
+      {
+        "label": "Privacy policy",
+        "href": "/privacy"
+      },
+      {
+        "label": "Terms of service",
+        "href": "/terms"
+      }
     ]
   }
 }

@@ -1,6 +1,6 @@
 {
   "image": {
-    "src": "/brand/hero-roofers.jpg",
+    "src": "/brand/Roof Tiling with SWRS Roofers-2.png",
     "alt": ""
   },
   "headline": {
@@ -12,12 +12,9 @@
   },
   "description": "Keep leads, jobs, crews, and customers moving together — from the first call to the final invoice.",
   "action": {
-    "label": "Create your account"
+    "label": "Get Started"
   },
-  "trust": [
-    "Built for roofing teams",
-    "One connected workspace"
-  ],
+  "trust": ["Built for roofing teams", "One connected workspace"],
   "copilot": {
     "name": "Roof Copilot",
     "job": "Miller residence · Full replacement",
@@ -32,11 +29,7 @@
         "icon": "user-plus",
         "prompt": "Which new lead should I call first?",
         "answer": "Call the urgent insurance lead first. It's already assigned to Jake.",
-        "chips": [
-          "Urgent · Insurance",
-          "Est. $18.4k",
-          "Assigned to Jake"
-        ],
+        "chips": ["Urgent · Insurance", "Est. $18.4k", "Assigned to Jake"],
         "action": "Call task added for Jake"
       },
       {
@@ -45,11 +38,7 @@
         "icon": "clipboard-check",
         "prompt": "Summarize the Miller roof inspection.",
         "answer": "Inspection photos and notes are on the job. The report flags shingle damage on the north slope.",
-        "chips": [
-          "Photos attached",
-          "North slope",
-          "Notes shared"
-        ],
+        "chips": ["Photos attached", "North slope", "Notes shared"],
         "action": "Inspection saved to the job"
       },
       {
@@ -58,11 +47,7 @@
         "icon": "file-text",
         "prompt": "Draft the proposal from the insurance scope.",
         "answer": "I parsed the insurance scope into line items. Review them before sending to the homeowner.",
-        "chips": [
-          "Scope parsed",
-          "Line items ready",
-          "Needs review"
-        ],
+        "chips": ["Scope parsed", "Line items ready", "Needs review"],
         "action": "Proposal draft created"
       },
       {
@@ -71,11 +56,7 @@
         "icon": "calendar-days",
         "prompt": "When can we start the tear-off?",
         "answer": "Materials are confirmed and the crew calendar has an opening next Thursday.",
-        "chips": [
-          "Next Thursday",
-          "Materials confirmed",
-          "Crew available"
-        ],
+        "chips": ["Next Thursday", "Materials confirmed", "Crew available"],
         "action": "Job added to the calendar"
       },
       {
@@ -84,11 +65,7 @@
         "icon": "file-pen",
         "prompt": "The homeowner wants gutter guards added.",
         "answer": "I drafted a change order with the extra line item. It needs homeowner approval first.",
-        "chips": [
-          "Change order",
-          "Homeowner approval",
-          "Total updated"
-        ],
+        "chips": ["Change order", "Homeowner approval", "Total updated"],
         "action": "Change order sent for signature"
       },
       {
@@ -110,11 +87,7 @@
         "icon": "receipt",
         "prompt": "Is the Miller job ready to invoice?",
         "answer": "Work is complete and the change order is signed. The final invoice includes it.",
-        "chips": [
-          "Job complete",
-          "Change order signed",
-          "Final invoice"
-        ],
+        "chips": ["Job complete", "Change order signed", "Final invoice"],
         "action": "Invoice sent to the homeowner"
       }
     ]

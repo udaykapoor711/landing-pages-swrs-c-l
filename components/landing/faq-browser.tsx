@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { DotGridBackground } from "@/components/landing/dot-grid-background";
 import type { FaqCategory } from "@/data/faq";
@@ -10,6 +10,31 @@ type FaqBrowserProps = { categories: FaqCategory[] };
 export function FaqBrowser({ categories }: FaqBrowserProps) {
   const [activeCategory, setActiveCategory] = useState(0);
   const [openQuestion, setOpenQuestion] = useState<number | null>(0);
+  const itemRefs = useRef<Map<string, HTMLDivElement>>(new Map());
+  const scrollTarget = useRef<string | null>(null);
+
+  // After a question opens, bring it into view below the fixed navbar.
+  useEffect(() => {
+    const id = scrollTarget.current;
+    if (!id) return;
+    scrollTarget.current = null;
+    const item = itemRefs.current.get(id);
+    if (!item) return;
+    const top = item.getBoundingClientRect().top;
+    const navOffset = parseFloat(getComputedStyle(item).scrollMarginTop) || 0;
+    if (top >= navOffset && item.getBoundingClientRect().bottom <= window.innerHeight) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    item.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  }, [openQuestion]);
+
+  const toggleQuestion = (categoryIndex: number, index: number, open: boolean) => {
+    if (open) {
+      setOpenQuestion(null);
+      return;
+    }
+    scrollTarget.current = `faq-${categoryIndex}-${index}`;
+    setOpenQuestion(index);
+  };
 
   const selectCategory = (index: number) => {
     setActiveCategory(index);
@@ -17,7 +42,7 @@ export function FaqBrowser({ categories }: FaqBrowserProps) {
   };
 
   return (
-    <section className="relative isolate bg-[#f370210d] px-5 py-16 sm:px-8 sm:py-24">
+    <section className="relative isolate flex-1 bg-[#f370210d] px-5 pt-16 pb-10 sm:px-8 sm:pt-24 sm:pb-12">
       <DotGridBackground />
       <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[280px_1fr] lg:gap-8">
         <nav
@@ -61,14 +86,18 @@ export function FaqBrowser({ categories }: FaqBrowserProps) {
                   return (
                     <div
                       key={question}
-                      className="overflow-hidden rounded-2xl border border-brand/60 bg-white"
+                      ref={(node) => {
+                        if (node) itemRefs.current.set(id, node);
+                        else itemRefs.current.delete(id);
+                      }}
+                      className="scroll-mt-28 overflow-hidden rounded-2xl border border-brand/60 bg-white"
                     >
                       <h3>
                         <button
                           type="button"
                           aria-expanded={open}
                           aria-controls={`${id}-answer`}
-                          onClick={() => setOpenQuestion(open ? null : index)}
+                          onClick={() => toggleQuestion(categoryIndex, index, open)}
                           className={`flex min-h-16 w-full items-center justify-between gap-4 px-6 py-5 text-left text-lg font-bold transition-colors sm:px-7 ${
                             open
                               ? "bg-brand text-white"
