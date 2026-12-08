@@ -5,7 +5,7 @@ import { StatusTrackMock } from "@/components/features/mockups";
 
 /* People: homeowners, subcontractors, sales reps ------------------- */
 
-const people = [
+export const people = [
   {
     title: "Homeowners",
     line: "Review, sign and pay. No account needed.",
@@ -73,27 +73,29 @@ export function FeaturesPeople() {
           Everyone in the loop.{" "}
           <span className="text-brand">Nobody chasing.</span>
         </SectionHeading>
-        <ul className="mt-12 grid gap-6 md:grid-cols-3">
+        <ul className="mx-auto mt-12 grid max-w-xl gap-10 md:max-w-none md:grid-cols-3 md:gap-6">
           {people.map((p) => (
-            <li key={p.title} className="group">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-navy-950">
+            <li key={p.title} className="group flex flex-col">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-navy-950">
                 <Image
                   src={p.image}
                   alt={p.alt}
                   fill
                   sizes="(min-width: 1152px) 368px, (min-width: 768px) 33vw, 100vw"
-                  className={`object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${p.position}`}
+                  className={`object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none ${p.position}`}
                 />
                 <span
                   aria-hidden
-                  className="absolute inset-0 bg-linear-to-t from-navy-950/70 via-transparent to-transparent"
+                  className="absolute inset-0 bg-linear-to-t from-navy-950/40 via-transparent to-transparent"
                 />
-                <div className="absolute inset-x-3 bottom-3">{p.mock}</div>
               </div>
-              <h3 className="mt-5 text-xl font-extrabold tracking-[-0.02em] text-navy-950">
+              <div className="relative -mt-14 mx-3 transition-transform duration-300 ease-out group-hover:-translate-y-1 motion-reduce:transition-none">
+                {p.mock}
+              </div>
+              <h3 className="mt-6 text-xl font-extrabold tracking-[-0.02em] text-navy-950 sm:text-2xl">
                 {p.title}
               </h3>
-              <p className="mt-1 text-sm leading-relaxed text-navy-900/75">
+              <p className="mt-1 text-sm leading-relaxed text-navy-900/75 sm:text-base">
                 {p.line}
               </p>
             </li>

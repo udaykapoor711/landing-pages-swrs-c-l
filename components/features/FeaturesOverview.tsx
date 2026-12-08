@@ -2,8 +2,8 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { SectionHeading } from "@/components/features/FeatureRow";
 import { DotGridBackground } from "@/components/landing/dot-grid-background";
+import { SectionHeading } from "@/components/features/FeatureRow";
 import {
   AiProposalVisual,
   LeadsVisual,
@@ -14,18 +14,20 @@ import {
 
 /* Card ------------------------------------------------------------ */
 
-type CardProps = {
+export type CardProps = {
   title: string;
   body: string;
   tags: string[];
   visual: ReactNode;
   /** Column span from lg up, on a 12-column grid. */
   span: "4" | "5" | "7" | "12";
-  tone?: "light" | "dark";
+  tone?: "light" | "dark" | "brand";
   /** Wide cards sit copy beside the visual from lg up. */
   row?: boolean;
   /** Optional job-site photo; the visual floats over it on a white panel. */
   photo?: { src: string; alt: string; position?: string };
+  /** The visual brings its own white panel, so the stage shows it unframed. */
+  bare?: boolean;
 };
 
 const spanClass = {
@@ -44,15 +46,19 @@ function Card({
   tone = "light",
   row,
   photo,
+  bare,
 }: CardProps) {
   const dark = tone === "dark";
+  const brand = tone === "brand";
   return (
     <li
       className={cn(
-        "group flex flex-col gap-8 overflow-hidden rounded-lg p-6 ring-1 transition-shadow duration-200 sm:p-8",
+        "group flex flex-col gap-6 overflow-hidden rounded-lg p-6 ring-1 transition-shadow duration-200 sm:p-8",
         dark
           ? "bg-navy-950 ring-navy-950"
-          : "bg-white shadow-resting ring-navy-900/10 hover:shadow-raised",
+          : brand
+            ? "bg-brand shadow-resting ring-brand hover:shadow-raised"
+            : "bg-white shadow-resting ring-navy-900/10 hover:shadow-raised",
         row && "lg:grid lg:grid-cols-2 lg:items-stretch",
         spanClass[span],
       )}
@@ -69,7 +75,7 @@ function Card({
         <p
           className={cn(
             "mt-2 max-w-sm text-sm leading-relaxed",
-            dark ? "text-white/75" : "text-navy-900/75",
+            dark ? "text-white/75" : brand ? "text-navy-950" : "text-navy-900/75",
           )}
         >
           {body}
@@ -83,7 +89,9 @@ function Card({
                   "rounded-full px-3 py-1 text-xs font-semibold",
                   dark
                     ? "bg-white/10 text-white"
-                    : "bg-public-panel text-navy-950",
+                    : brand
+                      ? "bg-white/25 text-navy-950"
+                      : "bg-public-panel text-navy-950",
                 )}
               >
                 {tag}
@@ -95,7 +103,7 @@ function Card({
       {photo ? (
         <div
           className={cn(
-            "relative isolate mt-auto flex min-h-80 flex-col justify-end overflow-hidden rounded-md bg-navy-950 p-4 pt-32 sm:p-6 sm:pt-40",
+            "relative isolate mt-auto flex min-h-64 flex-1 flex-col justify-end overflow-hidden rounded-md bg-navy-950 p-4 pt-24 sm:p-5 sm:pt-28",
             row && "lg:mt-0 lg:h-full",
           )}
         >
@@ -116,7 +124,26 @@ function Card({
           <div className="rounded-md bg-white p-3 shadow-raised">{visual}</div>
         </div>
       ) : (
-        <div className={cn("mt-auto", row && "lg:mt-0")}>{visual}</div>
+        <div
+          className={cn(
+            "flex flex-1 flex-col justify-center rounded-md p-4 ring-1 sm:p-5",
+            "bg-[radial-gradient(circle,var(--dot)_1px,transparent_1px)] bg-size-[16px_16px]",
+            dark
+              ? "bg-white/5 ring-white/10 [--dot:rgb(255_255_255/12%)]"
+              : brand
+                ? "bg-white/10 ring-white/25 [--dot:rgb(255_255_255/30%)]"
+                : "bg-public-panel/50 ring-navy-900/5 [--dot:rgb(0_35_90/10%)]",
+            row && "lg:h-full",
+          )}
+        >
+          {dark || bare ? (
+            visual
+          ) : (
+            <div className="rounded-md bg-white p-3 shadow-raised transition-transform duration-300 ease-out group-hover:-translate-y-0.5 motion-reduce:transition-none">
+              {visual}
+            </div>
+          )}
+        </div>
       )}
     </li>
   );
@@ -429,9 +456,9 @@ function SettingsVisual() {
 
 /* Section --------------------------------------------------------- */
 
-const cards: CardProps[] = [
+export const cards: CardProps[] = [
   {
-    title: "Leads & jobs",
+    title: "Leads",
     body: "Capture every lead and turn it into a job, whatever the property.",
     tags: [],
     visual: <LeadsVisual />,
@@ -443,6 +470,7 @@ const cards: CardProps[] = [
     body: "Retail and insurance work kept apart, with the claim and every adjustment tracked on the job.",
     tags: [],
     visual: <ProjectsVisual />,
+    bare: true,
     span: "7",
     row: true,
   },
@@ -469,6 +497,7 @@ const cards: CardProps[] = [
     body: "Every project on one board, in the stages your company uses.",
     tags: ["Pipeline board", "Custom stages"],
     visual: <SequenceVisual />,
+    tone: "brand",
     span: "5",
   },
   {
@@ -508,6 +537,7 @@ const cards: CardProps[] = [
     tags: ["Members", "Teams", "Roles", "Commission rules"],
     visual: <TeamVisual />,
     span: "7",
+    tone: "dark",
     row: true,
     photo: {
       src: "/brand/lxs-photography-BqscJWwv6bw-unsplash.jpg",
@@ -528,7 +558,7 @@ const cards: CardProps[] = [
     },
   },
   {
-    title: "Reports",
+    title: "Analytics",
     body: "How each project and each person is performing.",
     tags: ["Projects", "Employees"],
     visual: <ReportsVisual />,
@@ -547,18 +577,19 @@ const cards: CardProps[] = [
     },
   },
   {
-    title: "Settings",
+    title: "Company management",
     body: "Set up the company once: workflows, templates and rules.",
     tags: ["Templates", "Workflows", "Billing"],
     visual: <SettingsVisual />,
     span: "4",
   },
   {
-    title: "CRM Assistant",
+    title: "AI CRM Assistant",
     body: "Ask in text or by voice. It reads the page you're on and can take action.",
     tags: ["Voice input", "Attachments", "Actions"],
     visual: <AssistantVisual />,
     span: "12",
+    tone: "brand",
     row: true,
     photo: {
       src: "/brand/crew-brick-house-roof.jpg",
@@ -573,17 +604,18 @@ export default function FeaturesOverview() {
     <section
       id="features"
       aria-labelledby="features-overview-heading"
-      className="relative isolate scroll-mt-24 overflow-hidden bg-brand/5 px-4 py-16 sm:py-24 md:px-6"
+      className="relative isolate scroll-mt-24 overflow-hidden bg-brand/5 px-4 pt-12 pb-16 sm:pt-16 sm:pb-24 md:px-6"
     >
       <DotGridBackground />
       <div className="mx-auto w-full max-w-[1440px]">
         <SectionHeading
           id="features-overview-heading"
-          lede="From the first lead to the final payment, each part of the job has its own tool."
+          lede="From first lead to final payment, each stage of the job has a dedicated tool, all in one workspace."
         >
-          Everything you need, <span className="text-brand">in one place.</span>
+          Every tool your roofing business{" "}
+          <span className="text-brand">runs on.</span>
         </SectionHeading>
-        <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-12">
+        <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-12">
           {cards.map((card) => (
             <Card key={card.title} {...card} />
           ))}

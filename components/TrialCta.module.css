@@ -6,6 +6,7 @@
   isolation: isolate;
   overflow: hidden;
   width: 100%;
+  background: #fff;
   padding: var(--space-64) max(var(--space-16), (100% - var(--container)) / 2)
     var(--space-48);
 }
@@ -122,3 +123,11 @@
     flex: 1;
   }
 }
+:global(main[data-page="feature-2"]) ~ .section .eyebrow {
+  display: none;
+}
+
+:global(main[data-page="feature-2"]) ~ .section :global(.button) {
+  border-radius: 4px;
+}
+
