@@ -691,6 +691,16 @@ body:has(> :is(.landing-page, .home)) {
   background-size: 24px 24px;
 }
 
+.hero--dot-grid {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero--dot-grid .hero__panel {
+  background: transparent;
+}
+
 .hero__media {
   position: absolute;
   inset: 0 0 auto;
@@ -1024,23 +1034,15 @@ body:has(> :is(.landing-page, .home)) {
    Quiet, looping motion for the product mockups. Every effect is
    off under reduced motion.
 ---------------------------------------------------------------- */
-.fx-hero-copy > *,
-.fx-hero-visual {
-  animation: hero-enter 500ms var(--ease-out) both;
+/* Features hero has no side visual, so the copy may use the wider column. */
+.hero__copy.hero__copy--wide {
+  grid-column: 1 / -1;
+  max-width: 52rem;
 }
 
-.fx-hero-copy > :nth-child(2) { animation-delay: 60ms; }
-.fx-hero-copy > :nth-child(3) { animation-delay: 120ms; }
-.fx-hero-copy > :nth-child(4) { animation-delay: 180ms; }
-.fx-hero-visual { animation-delay: 160ms; }
-
-.fx-float {
-  animation: fx-float 6s ease-in-out infinite;
-}
-
-@keyframes fx-float {
-  50% {
-    transform: translateY(-8px);
+@media (max-width: 767.98px) {
+  .hero__content:has(> .hero__copy--wide) {
+    padding-bottom: var(--space-48);
   }
 }
 
@@ -1098,9 +1100,6 @@ body:has(> :is(.landing-page, .home)) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fx-hero-copy > *,
-  .fx-hero-visual,
-  .fx-float,
   .fx-scan,
   .fx-wave,
   .fx-grow {

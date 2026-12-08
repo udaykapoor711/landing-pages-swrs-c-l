@@ -8,16 +8,8 @@
   --footer-inline: max(var(--space-24), (100% - var(--container)) / 2);
 
   width: 100%;
-  margin-top: var(--space-64);
   background: var(--color-navy);
   color: #fff;
-}
-
-/* :has() rather than a sibling selector: on client navigation Next keeps the
-   previous page's <main> hidden in the DOM, so the FAQ and features pages are
-   not always the footer's immediate sibling. */
-:global(body:has(main:is([data-page="faq"], [data-page="features"]):not([style*="display: none"]))) .footer {
-  margin-top: 0;
 }
 
 .background {
@@ -126,10 +118,6 @@
 }
 
 @media (min-width: 768px) {
-  .footer {
-    margin-top: var(--space-96);
-  }
-
   .main {
     padding-block: var(--space-96);
   }
