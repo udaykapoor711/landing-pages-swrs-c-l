@@ -14,6 +14,7 @@ import {
   Bell,
   BriefcaseBusiness,
   CalendarDays,
+  Check,
   CircleDollarSign,
   ClipboardList,
   GraduationCap,
@@ -30,7 +31,7 @@ import { cn } from "@/lib/utils";
 
 /* Roles ----------------------------------------------------------- */
 
-type Role = {
+export type Role = {
   key: string;
   label: string;
   icon: LucideIcon;
@@ -394,7 +395,7 @@ const homeownerScreen = (
   </div>
 );
 
-const roles: Role[] = [
+export const roles: Role[] = [
   {
     key: "owner",
     window: "Owner dashboard",
@@ -444,7 +445,7 @@ const roles: Role[] = [
   },
 ];
 
-const navIcons: Record<string, LucideIcon> = {
+export const navIcons: Record<string, LucideIcon> = {
   Dashboard: LayoutDashboard,
   Projects: BriefcaseBusiness,
   "Work Force": Users,
@@ -500,128 +501,142 @@ export default function FeaturesDashboards() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-start">
-          {/* Role tabs */}
+        {/* Role tabs */}
+        <div
+          role="tablist"
+          aria-label="Dashboards"
+          onKeyDown={onKeyDown}
+          className="mt-12 grid grid-cols-2 justify-center border-b border-navy-900/10 sm:flex sm:flex-wrap"
+        >
+          {roles.map((r, i) => {
+            const Icon = r.icon;
+            const selected = i === active;
+            return (
+              <button
+                key={r.key}
+                ref={(el) => {
+                  tabRefs.current[i] = el;
+                }}
+                type="button"
+                role="tab"
+                id={`${id}-tab-${r.key}`}
+                aria-selected={selected}
+                aria-controls={`${id}-panel`}
+                tabIndex={selected ? 0 : -1}
+                onClick={() => setActive(i)}
+                className={cn(
+                  "-mb-px inline-flex min-h-12 items-center justify-center gap-2 border-b-[3px] px-3 py-3 text-sm font-bold transition-colors duration-200 sm:px-6 sm:text-base",
+                  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-950",
+                  selected
+                    ? "border-brand text-navy-950"
+                    : "border-transparent text-navy-900/75 hover:bg-public-panel hover:text-navy-950",
+                )}
+              >
+                <Icon
+                  aria-hidden
+                  className={cn("size-[18px]", selected ? "text-brand" : "text-navy-900/50")}
+                />
+                {r.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <div
+          id={`${id}-panel`}
+          role="tabpanel"
+          aria-labelledby={`${id}-tab-${role.key}`}
+          className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12"
+        >
+          {/* Role copy */}
           <div
-            role="tablist"
-            aria-label="Dashboards"
-            aria-orientation="vertical"
-            onKeyDown={onKeyDown}
-            className="grid gap-2 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1"
+            key={role.key}
+            className="lg:col-span-4 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-300"
           >
-            {roles.map((r, i) => {
-              const Icon = r.icon;
-              const selected = i === active;
-              return (
-                <button
-                  key={r.key}
-                  ref={(el) => {
-                    tabRefs.current[i] = el;
-                  }}
-                  type="button"
-                  role="tab"
-                  id={`${id}-tab-${r.key}`}
-                  aria-selected={selected}
-                  aria-controls={`${id}-panel`}
-                  tabIndex={selected ? 0 : -1}
-                  onClick={() => setActive(i)}
-                  className={cn(
-                    "flex items-start gap-4 rounded-lg p-4 text-left ring-1 transition-[background-color,box-shadow] duration-200",
-                    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-950",
-                    selected
-                      ? "bg-white shadow-raised ring-brand"
-                      : "bg-public-panel ring-navy-900/10 hover:bg-white",
-                  )}
-                >
-                  <span
-                    className={cn(
-                      "grid size-10 shrink-0 place-items-center rounded-md transition-colors duration-200",
-                      selected
-                        ? "bg-brand text-white"
-                        : "bg-white text-brand ring-1 ring-navy-900/10",
-                    )}
+            <span className="inline-block rounded-full bg-brand/10 px-3 py-1 text-xs font-bold text-brand">
+              {role.access}
+            </span>
+            <h3 className="mt-4 text-3xl font-extrabold tracking-[-0.04em] text-balance text-navy-950 sm:text-4xl">
+              {role.label}
+            </h3>
+            <p className="mt-3 text-base leading-relaxed text-navy-900/75 sm:text-lg">
+              {role.line}
+            </p>
+            {role.nav.length > 0 && (
+              <ul
+                aria-label={`${role.label} dashboard sections`}
+                className="mt-6 grid gap-2.5 border-t border-navy-900/10 pt-6"
+              >
+                {role.nav.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-center gap-2.5 text-sm font-semibold text-navy-950"
                   >
-                    <Icon aria-hidden className="size-5" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="flex flex-wrap items-center gap-2">
-                      <span className="text-base font-extrabold text-navy-950">
-                        {r.label}
-                      </span>
-                      <span className="rounded-full bg-navy-950/5 px-2 py-0.5 text-xs font-semibold text-navy-900/75">
-                        {r.access}
-                      </span>
+                    <span className="grid size-5 place-items-center rounded-full bg-brand/10 text-brand">
+                      <Check aria-hidden className="size-3" strokeWidth={3} />
                     </span>
-                    <span className="mt-1 block text-sm leading-relaxed text-navy-900/75">
-                      {r.line}
-                    </span>
-                  </span>
-                </button>
-              );
-            })}
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
           {/* Dashboard preview */}
           <div
-            id={`${id}-panel`}
-            role="tabpanel"
-            aria-labelledby={`${id}-tab-${role.key}`}
-            className="lg:col-span-8"
+            role="img"
+            aria-label={`Preview of the ${role.label.toLowerCase()} dashboard.`}
+            className="overflow-hidden rounded-lg border border-navy-900/10 bg-white shadow-raised lg:col-span-8"
           >
-            <div
-              role="img"
-              aria-label={`Preview of the ${role.label.toLowerCase()} dashboard.`}
-              className="overflow-hidden rounded-lg border border-navy-900/10 bg-white shadow-raised"
-            >
-              <div aria-hidden="true">
-                {/* Window bar */}
-                <div className="flex items-center gap-3 border-b border-navy-900/10 px-4 py-3">
-                  <span className="flex gap-1.5">
-                    <span className="size-2.5 rounded-full bg-navy-900/15" />
-                    <span className="size-2.5 rounded-full bg-navy-900/15" />
-                    <span className="size-2.5 rounded-full bg-navy-900/15" />
-                  </span>
-                  <p className="min-w-0 flex-1 truncate text-sm font-bold text-navy-950">
-                    {role.window}
-                  </p>
-                  <Bell className="size-4 text-navy-900/50" />
-                </div>
+            <div aria-hidden="true">
+              {/* Window bar */}
+              <div className="flex items-center gap-3 bg-navy-950 px-4 py-3 text-white">
+                <span className="flex gap-1.5">
+                  <span className="size-2.5 rounded-full bg-white/25" />
+                  <span className="size-2.5 rounded-full bg-white/25" />
+                  <span className="size-2.5 rounded-full bg-white/25" />
+                </span>
+                <p className="min-w-0 flex-1 truncate text-sm font-bold">
+                  {role.window}
+                </p>
+                <span className="text-xs text-white/70">RoofX</span>
+                <Bell className="size-4 text-brand" />
+              </div>
 
-                <div
-                  key={role.key}
-                  className={cn(
-                    "grid min-h-96 bg-public-panel motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300",
-                    role.nav.length > 0 && "sm:grid-cols-[11rem_minmax(0,1fr)]",
-                  )}
-                >
-                  {role.nav.length > 0 && (
-                    <ul className="hidden border-r border-navy-900/10 bg-white py-2 sm:block">
-                      {role.nav.map((item, i) => {
-                        const Icon = navIcons[item] ?? KanbanSquare;
-                        return (
-                          <li
-                            key={item}
+              <div
+                key={role.key}
+                className={cn(
+                  "grid min-h-96 bg-public-panel motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-300",
+                  role.nav.length > 0 && "sm:grid-cols-[11rem_minmax(0,1fr)]",
+                )}
+              >
+                {role.nav.length > 0 && (
+                  <ul className="hidden border-r border-navy-900/10 bg-white py-2 sm:block">
+                    {role.nav.map((item, i) => {
+                      const Icon = navIcons[item] ?? KanbanSquare;
+                      return (
+                        <li
+                          key={item}
+                          className={cn(
+                            "flex items-center gap-2 px-4 py-2 text-sm font-semibold",
+                            i === 0
+                              ? "bg-public-peach text-navy-950 shadow-[inset_3px_0_0_var(--color-brand)]"
+                              : "text-navy-900/75",
+                          )}
+                        >
+                          <Icon
                             className={cn(
-                              "flex items-center gap-2 px-4 py-2 text-sm font-semibold",
-                              i === 0
-                                ? "bg-public-peach text-navy-950 shadow-[inset_3px_0_0_var(--color-brand)]"
-                                : "text-navy-900/75",
+                              "size-4",
+                              i === 0 ? "text-brand" : "text-navy-900/50",
                             )}
-                          >
-                            <Icon
-                              className={cn(
-                                "size-4",
-                                i === 0 ? "text-brand" : "text-navy-900/50",
-                              )}
-                            />
-                            {item}
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  )}
-                  <div className="p-4 sm:p-6">{role.screen}</div>
-                </div>
+                          />
+                          {item}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+                <div className="p-4 sm:p-6">{role.screen}</div>
               </div>
             </div>
           </div>

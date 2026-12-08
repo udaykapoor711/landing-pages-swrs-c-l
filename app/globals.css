@@ -691,16 +691,6 @@ body:has(> :is(.landing-page, .home)) {
   background-size: 24px 24px;
 }
 
-.hero--dot-grid {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
-
-.hero--dot-grid .hero__panel {
-  background: transparent;
-}
-
 .hero__media {
   position: absolute;
   inset: 0 0 auto;
@@ -766,6 +756,21 @@ body:has(> :is(.landing-page, .home)) {
 
 .hero__title-tail {
   white-space: nowrap;
+}
+
+/* Features hero headline: heavy lead, light connector, orange rotating word. */
+.features-title__lead {
+  font-weight: 850;
+  letter-spacing: -0.035em;
+}
+.features-title__soft {
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: color-mix(in srgb, var(--color-navy) 70%, white);
+}
+.features-title .rotator__word {
+  font-weight: 850;
+  letter-spacing: -0.035em;
 }
 
 .rotator {
