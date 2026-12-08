@@ -20,7 +20,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const ROOTS = "main, footer";
 const TEXT = "h1, h2, h3, h4, h5, h6, p, li, blockquote, dt, dd, figcaption";
-const SKIP = "[data-no-reveal], [aria-hidden='true'], nav, button, a[role='button']";
+const SKIP = "h2, [data-no-reveal], [aria-hidden='true'], nav, button, a[role='button']";
 const OFFSET = 36;
 
 function hasOwnMotion(el: Element, root: Element) {

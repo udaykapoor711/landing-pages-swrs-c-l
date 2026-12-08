@@ -131,7 +131,7 @@ export default function HomeRoles() {
                 key={role.title}
                 role={role}
                 aspect="aspect-[4/5]"
-                sizes="(min-width: 1152px) 373px, (min-width: 768px) 33vw, 100vw"
+                sizes="(min-width: 1152px) 700px, (min-width: 768px) 63vw, 188vw"
               />
             ))}
           </ul>

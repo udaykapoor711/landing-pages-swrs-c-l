@@ -14,9 +14,9 @@
 }
 
 /* :has() rather than a sibling selector: on client navigation Next keeps the
-   previous page's <main> hidden in the DOM, so the FAQ page is not always
-   the footer's immediate sibling. */
-:global(body:has(main[data-page="faq"]:not([style*="display: none"]))) .footer {
+   previous page's <main> hidden in the DOM, so the FAQ and features pages are
+   not always the footer's immediate sibling. */
+:global(body:has(main:is([data-page="faq"], [data-page="features"]):not([style*="display: none"]))) .footer {
   margin-top: 0;
 }
 
