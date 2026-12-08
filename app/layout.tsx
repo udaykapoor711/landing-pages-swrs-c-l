@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { IBM_Plex_Mono, Red_Hat_Display } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import SiteFooter from "@/components/SiteFooter";
+import TrialCta from "@/components/TrialCta";
 import { PageLoader } from "@/components/page-loader";
 import { ScrollTextReveal } from "@/components/scroll-text-reveal";
 import "./globals.css";
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <PageLoader />
         <Navbar />
         {children}
+        <TrialCta />
         <SiteFooter />
         <ScrollTextReveal />
       </body>

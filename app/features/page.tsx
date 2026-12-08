@@ -1,11 +1,7 @@
 import FeaturesHero from "@/components/features/FeaturesHero";
-import {
-  FeaturesAI,
-  FeaturesMore,
-  FeaturesPeople,
-  FeaturesPipeline,
-  FeaturesProposals,
-} from "@/components/features/FeaturesSections";
+import FeaturesOverview from "@/components/features/FeaturesOverview";
+import FeaturesDashboards from "@/components/features/FeaturesDashboards";
+import { FeaturesPeople } from "@/components/features/FeaturesSections";
 import { publicMetadata } from "@/lib/public-metadata";
 
 export const metadata = publicMetadata(
@@ -18,11 +14,9 @@ export default function FeaturesPage() {
   return (
     <main data-page="features" className="public-page flex-1 bg-white">
       <FeaturesHero />
-      <FeaturesPipeline />
-      <FeaturesProposals />
+      <FeaturesOverview />
+      <FeaturesDashboards />
       <FeaturesPeople />
-      <FeaturesAI />
-      <FeaturesMore />
     </main>
   );
 }
