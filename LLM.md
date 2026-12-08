@@ -165,7 +165,7 @@ If any of these appear, fix them before presenting:
 - Sparkles, random emoji, decorative icons with no meaning
 - Purple or neon gradients without brand justification
 - Glassmorphism, glows, or effects used for novelty
-- Fake testimonials, fake logos, invented statistics
+- Fake testimonials, fake logos, invented statisticsf
 - Inconsistent spacing or values off the scale
 - Mismatched border radii or shadow styles
 - Generic hero copy

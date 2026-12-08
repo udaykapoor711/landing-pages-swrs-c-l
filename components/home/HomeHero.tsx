@@ -1,6 +1,8 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
-import { HeroCopilotFlow } from "@/components/home/hero-copilot-flow";
+import { ArrowUpRight, Sparkles } from "lucide-react";
+// Copilot hero visual is on hold until the right-side design is confirmed.
+// import { HeroCopilotFlow } from "@/components/home/hero-copilot-flow";
+import { HeroWorkspace } from "@/components/home/hero-workspace";
 import {
   HeroStageProvider,
   HeroStageWord,
@@ -33,7 +35,13 @@ export default function HomeHero() {
                 <span className="sr-only">{headline.accessibleText}</span>
                 <span aria-hidden="true">
                   {headline.prefix}{" "}
-                  <span className="text-brand">{headline.highlight}</span>{" "}
+                  <span className="relative inline-block bg-linear-to-r from-brand via-[#F0567A] to-[#7C5CFF] bg-clip-text pr-1 text-transparent">
+                    {headline.highlight}
+                    <Sparkles
+                      aria-hidden="true"
+                      className="absolute -top-2 -right-4 size-5 fill-[#7C5CFF] text-[#7C5CFF] sm:-top-3 sm:-right-5 sm:size-6"
+                    />
+                  </span>{" "}
                   {headline.product}{" "}
                   <span className="hero__title-tail">
                     {headline.rotatingWordPrefix} <HeroStageWord />
@@ -55,8 +63,13 @@ export default function HomeHero() {
               </p>
             </div>
 
+            {/* Previous hero visual (Roof Copilot chat flow) — kept for when it's confirmed.
             <div id="roof-copilot" className="hero__preview scroll-mt-24">
               <HeroCopilotFlow />
+            </div>
+            */}
+            <div id="roof-copilot" className="hero__preview scroll-mt-24">
+              <HeroWorkspace />
             </div>
           </div>
         </HeroStageProvider>

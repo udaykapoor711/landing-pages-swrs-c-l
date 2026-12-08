@@ -43,11 +43,11 @@ export default function HomePricing() {
                 type="button"
                 onClick={() => setBilling(value)}
                 aria-pressed={billing === value}
-                className={`min-h-11 rounded-full px-6 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-950 ${billing === value ? "bg-brand text-navy-950" : "text-navy-900/80 hover:text-navy-950"}`}
+                className={`min-h-11 rounded-full px-6 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-950 ${billing === value ? "bg-brand text-white" : "text-navy-900/80 hover:text-navy-950"}`}
               >
                 {label}
                 {value === "yearly" && (
-                  <span className={`ml-2 rounded-full px-2 py-0.5 text-xs font-bold ${billing === value ? "bg-navy-950/10" : "bg-brand/15 text-navy-950"}`}>
+                  <span className={`ml-2 rounded-full px-2 py-0.5 text-xs font-bold ${billing === value ? "bg-white/20" : "bg-brand/15 text-navy-950"}`}>
                     Save {formatPrice(ANNUAL_MONTHLY_DISCOUNT * MONTHS_PER_YEAR)}
                   </span>
                 )}

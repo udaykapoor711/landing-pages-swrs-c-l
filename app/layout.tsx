@@ -3,6 +3,7 @@ import { IBM_Plex_Mono, Red_Hat_Display } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import SiteFooter from "@/components/SiteFooter";
 import { PageLoader } from "@/components/page-loader";
+import { ScrollTextReveal } from "@/components/scroll-text-reveal";
 import "./globals.css";
 
 const redHatDisplay = Red_Hat_Display({
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Navbar />
         {children}
         <SiteFooter />
+        <ScrollTextReveal />
       </body>
     </html>
   );

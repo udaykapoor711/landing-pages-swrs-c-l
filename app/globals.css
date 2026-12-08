@@ -565,8 +565,8 @@ body:has(> :is(.landing-page, .home)) {
   --type-caption: 12px;
 
   /* Safety Orange, rgb(243 112 33): the only accent. Used for CTAs and
-     highlights (heading accents, active states). Text on an orange fill is
-     navy (5.3:1). */
+     highlights (heading accents, active states). Button text on an orange
+     fill is white. */
   --color-navy: #00235a;
   --color-navy-2: #1f3e71;
   --color-action: rgb(243 112 33);
@@ -574,7 +574,7 @@ body:has(> :is(.landing-page, .home)) {
   --color-action-active: var(--color-action);
   --color-action-tint: rgb(243 112 33 / 10%);
   --color-action-text: var(--color-action);
-  --color-on-action: var(--color-navy);
+  --color-on-action: #fff;
   --color-text: #4d4d4d;
   --color-text-muted: #5b6472;
   --color-border: #e5e7eb;
@@ -1017,5 +1017,98 @@ body:has(> :is(.landing-page, .home)) {
 @media (prefers-reduced-motion: reduce) {
   .flow-pulse {
     display: none;
+  }
+}
+
+/* Features page -------------------------------------------------
+   Quiet, looping motion for the product mockups. Every effect is
+   off under reduced motion.
+---------------------------------------------------------------- */
+.fx-hero-copy > *,
+.fx-hero-visual {
+  animation: hero-enter 500ms var(--ease-out) both;
+}
+
+.fx-hero-copy > :nth-child(2) { animation-delay: 60ms; }
+.fx-hero-copy > :nth-child(3) { animation-delay: 120ms; }
+.fx-hero-copy > :nth-child(4) { animation-delay: 180ms; }
+.fx-hero-visual { animation-delay: 160ms; }
+
+.fx-float {
+  animation: fx-float 6s ease-in-out infinite;
+}
+
+@keyframes fx-float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.fx-scan {
+  top: 0;
+  animation: fx-scan 1.7s ease-in-out infinite;
+}
+
+@keyframes fx-scan {
+  from {
+    top: -2rem;
+  }
+  to {
+    top: 100%;
+  }
+}
+
+.fx-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: fx-draw 1.4s var(--ease-out) forwards;
+}
+
+@keyframes fx-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.fx-wave {
+  animation: fx-wave 900ms ease-in-out infinite alternate;
+}
+
+@keyframes fx-wave {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes fx-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .fx-grow {
+    animation: fx-grow linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 35%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-hero-copy > *,
+  .fx-hero-visual,
+  .fx-float,
+  .fx-scan,
+  .fx-wave,
+  .fx-grow {
+    animation: none;
+  }
+
+  .fx-draw {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 }

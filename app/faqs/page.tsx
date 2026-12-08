@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 export const metadata = publicMetadata(
   "FAQ",
   "Answers about RoofX: insurance jobs, proposals, scheduling, homeowners, subcontractors, Roof Copilot / AI, team training, and plans.",
-  "/faq",
+  "/faqs",
 );
 
 const faqJsonLd = {
@@ -26,7 +26,7 @@ const faqJsonLd = {
 
 export default function FaqPage() {
   return (
-    <main className="public-page flex-1 bg-white">
+    <main data-page="faq" className="public-page flex flex-1 flex-col bg-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

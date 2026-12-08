@@ -1,10 +1,10 @@
 {
   "image": {
-    "src": "/brand/hero-roofers.jpg",
+    "src": "/brand/Roof Tiling with SWRS Roofers-2.png",
     "alt": ""
   },
   "headline": {
-    "accessibleText": "One AI-powered roofing CRM for your leads, inspections, proposals, scheduling, changes, closeouts, and invoices",
+    "accessibleText": "One AI-powered roofing CRM for your leads, inspections, proposals, scheduling, and invoices",
     "prefix": "One",
     "highlight": "AI-powered",
     "product": "roofing CRM",
@@ -12,12 +12,9 @@
   },
   "description": "Keep leads, jobs, crews, and customers moving together — from the first call to the final invoice.",
   "action": {
-    "label": "Create your account"
+    "label": "Get Started"
   },
-  "trust": [
-    "Built for roofing teams",
-    "One connected workspace"
-  ],
+  "trust": ["Built for roofing teams", "One connected workspace"],
   "copilot": {
     "name": "Roof Copilot",
     "job": "Miller residence · Full replacement",
@@ -32,11 +29,7 @@
         "icon": "user-plus",
         "prompt": "Which new lead should I call first?",
         "answer": "Call the urgent insurance lead first. It's already assigned to Jake.",
-        "chips": [
-          "Urgent · Insurance",
-          "Est. $18.4k",
-          "Assigned to Jake"
-        ],
+        "chips": ["Urgent · Insurance", "Est. $18.4k", "Assigned to Jake"],
         "action": "Call task added for Jake"
       },
       {
@@ -45,11 +38,7 @@
         "icon": "clipboard-check",
         "prompt": "Summarize the Miller roof inspection.",
         "answer": "Inspection photos and notes are on the job. The report flags shingle damage on the north slope.",
-        "chips": [
-          "Photos attached",
-          "North slope",
-          "Notes shared"
-        ],
+        "chips": ["Photos attached", "North slope", "Notes shared"],
         "action": "Inspection saved to the job"
       },
       {
@@ -58,11 +47,7 @@
         "icon": "file-text",
         "prompt": "Draft the proposal from the insurance scope.",
         "answer": "I parsed the insurance scope into line items. Review them before sending to the homeowner.",
-        "chips": [
-          "Scope parsed",
-          "Line items ready",
-          "Needs review"
-        ],
+        "chips": ["Scope parsed", "Line items ready", "Needs review"],
         "action": "Proposal draft created"
       },
       {
@@ -71,11 +56,7 @@
         "icon": "calendar-days",
         "prompt": "When can we start the tear-off?",
         "answer": "Materials are confirmed and the crew calendar has an opening next Thursday.",
-        "chips": [
-          "Next Thursday",
-          "Materials confirmed",
-          "Crew available"
-        ],
+        "chips": ["Next Thursday", "Materials confirmed", "Crew available"],
         "action": "Job added to the calendar"
       },
       {
@@ -84,11 +65,7 @@
         "icon": "file-pen",
         "prompt": "The homeowner wants gutter guards added.",
         "answer": "I drafted a change order with the extra line item. It needs homeowner approval first.",
-        "chips": [
-          "Change order",
-          "Homeowner approval",
-          "Total updated"
-        ],
+        "chips": ["Change order", "Homeowner approval", "Total updated"],
         "action": "Change order sent for signature"
       },
       {
@@ -110,12 +87,214 @@
         "icon": "receipt",
         "prompt": "Is the Miller job ready to invoice?",
         "answer": "Work is complete and the change order is signed. The final invoice includes it.",
-        "chips": [
-          "Job complete",
-          "Change order signed",
-          "Final invoice"
-        ],
+        "chips": ["Job complete", "Change order signed", "Final invoice"],
         "action": "Invoice sent to the homeowner"
+      }
+    ]
+  },
+  "workspace": {
+    "title": "RoofX workspace",
+    "subtitle": "Miller residence · Full replacement",
+    "modules": [
+      {
+        "label": "Inspection",
+        "icon": "clipboard-check",
+        "metric": "6 today",
+        "rows": [
+          {
+            "title": "Miller residence",
+            "detail": "North slope shingle damage",
+            "status": "Photos added",
+            "tone": "success"
+          },
+          {
+            "title": "Patel residence",
+            "detail": "Hail damage check",
+            "status": "2:00 PM",
+            "tone": "brand"
+          },
+          {
+            "title": "Ortiz residence",
+            "detail": "Attic leak trace",
+            "status": "Report ready",
+            "tone": "neutral"
+          }
+        ]
+      },
+      {
+        "label": "Appointments",
+        "icon": "calendar-clock",
+        "metric": "4 this week",
+        "rows": [
+          {
+            "title": "Miller residence",
+            "detail": "Adjuster meeting",
+            "status": "Tue 10:00",
+            "tone": "brand"
+          },
+          {
+            "title": "Nguyen residence",
+            "detail": "Estimate walkthrough",
+            "status": "Tue 1:30",
+            "tone": "neutral"
+          },
+          {
+            "title": "Brooks residence",
+            "detail": "Contract signing",
+            "status": "Wed 9:00",
+            "tone": "neutral"
+          }
+        ]
+      },
+      {
+        "label": "Insurance",
+        "icon": "shield-check",
+        "metric": "3 open claims",
+        "rows": [
+          {
+            "title": "Miller residence",
+            "detail": "Claim scope received",
+            "status": "Approved",
+            "tone": "success"
+          },
+          {
+            "title": "Patel residence",
+            "detail": "Supplement for ridge vent",
+            "status": "Sent",
+            "tone": "brand"
+          },
+          {
+            "title": "Ortiz residence",
+            "detail": "Waiting on adjuster",
+            "status": "Pending",
+            "tone": "neutral"
+          }
+        ]
+      },
+      {
+        "label": "Proposals",
+        "icon": "file-text",
+        "metric": "$41k pending",
+        "rows": [
+          {
+            "title": "Miller residence",
+            "detail": "Full replacement · $18.4k",
+            "status": "Signed",
+            "tone": "success"
+          },
+          {
+            "title": "Nguyen residence",
+            "detail": "Re-roof · $12.9k",
+            "status": "Viewed",
+            "tone": "brand"
+          },
+          {
+            "title": "Brooks residence",
+            "detail": "Repair · $9.6k",
+            "status": "Draft",
+            "tone": "neutral"
+          }
+        ]
+      },
+      {
+        "label": "Scheduled Jobs",
+        "icon": "calendar-days",
+        "metric": "5 next 7 days",
+        "rows": [
+          {
+            "title": "Miller residence",
+            "detail": "Tear-off · Crew A",
+            "status": "Thu",
+            "tone": "brand"
+          },
+          {
+            "title": "Ortiz residence",
+            "detail": "Gutter install · Crew B",
+            "status": "Fri",
+            "tone": "neutral"
+          },
+          {
+            "title": "Patel residence",
+            "detail": "Leak repair · Crew A",
+            "status": "Mon",
+            "tone": "neutral"
+          }
+        ]
+      },
+      {
+        "label": "Tasks",
+        "icon": "list-checks",
+        "metric": "8 open",
+        "rows": [
+          {
+            "title": "Call the Millers",
+            "detail": "Assigned to Jake",
+            "status": "Today",
+            "tone": "brand"
+          },
+          {
+            "title": "Order shingles",
+            "detail": "Assigned to Maria",
+            "status": "Tomorrow",
+            "tone": "neutral"
+          },
+          {
+            "title": "Upload final photos",
+            "detail": "Assigned to Crew A",
+            "status": "Done",
+            "tone": "success"
+          }
+        ]
+      },
+      {
+        "label": "Completion Center",
+        "icon": "badge-check",
+        "metric": "2 ready to close",
+        "rows": [
+          {
+            "title": "Miller residence",
+            "detail": "Final inspection",
+            "status": "Passed",
+            "tone": "success"
+          },
+          {
+            "title": "Brooks residence",
+            "detail": "Homeowner sign-off",
+            "status": "Waiting",
+            "tone": "brand"
+          },
+          {
+            "title": "Ortiz residence",
+            "detail": "Closeout photos",
+            "status": "Complete",
+            "tone": "success"
+          }
+        ]
+      },
+      {
+        "label": "Finance",
+        "icon": "receipt",
+        "metric": "$24.7k collected",
+        "rows": [
+          {
+            "title": "Miller residence",
+            "detail": "Final invoice · $18.4k",
+            "status": "Paid",
+            "tone": "success"
+          },
+          {
+            "title": "Nguyen residence",
+            "detail": "Deposit · $3.2k",
+            "status": "Due Fri",
+            "tone": "brand"
+          },
+          {
+            "title": "Patel residence",
+            "detail": "Repair invoice · $2.1k",
+            "status": "Sent",
+            "tone": "neutral"
+          }
+        ]
       }
     ]
   }

@@ -16,7 +16,7 @@ Use these existing theme tokens as a starting point when designing landing pages
 
 - **Primary navy:** `#00235A` for headers, key headings, and primary navigation.
 - **Secondary blue:** `#1F3E71` for supporting emphasis and secondary actions.
-- **Brand orange:** `rgb(243, 112, 33)` for primary calls to action, highlights, and active states.
+- **Brand orange:** `#F37021` (with `#F97316` as a brighter accent) for primary calls to action, highlights, and active states.
 - **Light surfaces:** `#F9F9F9` and `#F5F7FC` for page backgrounds and section panels.
 - **Text and borders:** `#4D4D4D` for body text and `#E5E7EB` for subtle dividers and card borders.
 - **Supporting accents:** `#22B07E` for positive states and `#02B4FA` for selected highlights.

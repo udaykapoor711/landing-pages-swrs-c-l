@@ -31,7 +31,7 @@ const channels = [
     title: "Quick answers",
     body: "Common questions about RoofX and Roof Copilot / AI.",
     action: "Read the FAQ",
-    href: "/faq",
+    href: "/faqs",
   },
 ];
 
