@@ -10,7 +10,7 @@
     "product": "roofing CRM",
     "rotatingWordPrefix": "for your"
   },
-  "description": "Keep leads, jobs, crews, and customers moving together — from the first call to the final invoice.",
+  "description": "Keep leads, jobs, teams, and customers moving together — from the first call to the final invoice.",
   "action": {
     "label": "Get Started"
   },
@@ -55,8 +55,8 @@
         "label": "Schedule",
         "icon": "calendar-days",
         "prompt": "When can we start the tear-off?",
-        "answer": "Materials are confirmed and the crew calendar has an opening next Thursday.",
-        "chips": ["Next Thursday", "Materials confirmed", "Crew available"],
+        "answer": "Materials are confirmed and the install calendar has an opening next Thursday.",
+        "chips": ["Next Thursday", "Materials confirmed", "Team available"],
         "action": "Job added to the calendar"
       },
       {
@@ -203,19 +203,19 @@
         "rows": [
           {
             "title": "Miller residence",
-            "detail": "Tear-off · Crew A",
+            "detail": "Tear-off · Team A",
             "status": "Thu",
             "tone": "brand"
           },
           {
             "title": "Ortiz residence",
-            "detail": "Gutter install · Crew B",
+            "detail": "Gutter install · Team B",
             "status": "Fri",
             "tone": "neutral"
           },
           {
             "title": "Patel residence",
-            "detail": "Leak repair · Crew A",
+            "detail": "Leak repair · Team A",
             "status": "Mon",
             "tone": "neutral"
           }
@@ -240,7 +240,7 @@
           },
           {
             "title": "Upload final photos",
-            "detail": "Assigned to Crew A",
+            "detail": "Assigned to Team A",
             "status": "Done",
             "tone": "success"
           }

@@ -34,7 +34,7 @@ const modules = heroContent.workspace.modules.map((module) => ({
 
 const toneClass: Record<string, string> = {
   success: "bg-public-success-panel text-public-success",
-  brand: "bg-brand/10 text-brand",
+  brand: "bg-brand/10 text-brand-ink",
   neutral: "bg-public-panel text-navy-900",
 };
 
@@ -54,7 +54,7 @@ function subscribeReducedMotion(onChange: () => void) {
  * Hero visual: a RoofX workspace that steps through the app's modules,
  * showing a few live-looking records for each one.
  */
-export function HeroWorkspace() {
+export function HeroWorkspace({ className }: { className?: string }) {
   const { title, subtitle } = heroContent.workspace;
   const animated = useSyncExternalStore(
     subscribeReducedMotion,
@@ -93,29 +93,21 @@ export function HeroWorkspace() {
       ref={rootRef}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="overflow-hidden rounded-lg border border-navy-900/10 bg-white shadow-raised"
+      className={cn("overflow-hidden rounded-xl border border-navy-900/10 bg-white shadow-raised", className)}
     >
       {/* Window bar */}
       <div className="flex items-center gap-3 border-b border-navy-900/10 px-4 py-3 sm:px-6">
-        <span aria-hidden className="flex gap-1.5">
-          <span className="size-2.5 rounded-full bg-navy-900/15" />
-          <span className="size-2.5 rounded-full bg-navy-900/15" />
-          <span className="size-2.5 rounded-full bg-navy-900/15" />
-        </span>
         <div className="min-w-0 flex-1">
           <p className="text-sm font-bold text-navy-950">{title}</p>
           <p className="truncate text-xs text-navy-900/75">{subtitle}</p>
         </div>
         <span className="inline-flex items-center gap-2 rounded-full bg-public-success-panel px-3 py-1 text-xs font-bold text-public-success">
-          <span className="relative flex size-2">
-            <span className="absolute inset-0 rounded-full bg-public-success motion-safe:animate-ping" />
-            <span className="relative size-2 rounded-full bg-public-success" />
-          </span>
+          <span className="size-2 rounded-full bg-public-success" />
           Live
         </span>
       </div>
 
-      <div className="grid sm:grid-cols-[11rem_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 sm:grid-cols-[11rem_minmax(0,1fr)]">
         {/* Module sidebar */}
         <nav aria-label="RoofX modules" className="border-navy-900/10 sm:border-r">
           <ul className="flex gap-1 overflow-x-auto p-2 sm:block sm:space-y-0 sm:p-0">
@@ -151,7 +143,7 @@ export function HeroWorkspace() {
         {/* Module panel */}
         <div className="flex min-h-72 flex-col bg-public-panel p-4 sm:p-6">
           <div key={`h-${active}`} className={cn("flex items-center gap-3", enter)}>
-            <span className="grid size-9 shrink-0 place-items-center rounded-md bg-brand/10 text-brand">
+            <span className="grid size-9 shrink-0 place-items-center rounded-md bg-brand/10 text-brand-ink">
               <current.Icon aria-hidden className="size-4" />
             </span>
             <div className="min-w-0 flex-1">

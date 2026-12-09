@@ -117,7 +117,7 @@ export function InsuranceScopeMock() {
                 "inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold transition-colors duration-300",
                 step === 3
                   ? "bg-public-success-panel text-public-success"
-                  : "bg-public-peach text-brand",
+                  : "bg-public-peach text-brand-ink",
               )}
             >
               <Sparkles className="size-3" />
@@ -154,7 +154,7 @@ export function InsuranceScopeMock() {
                     {off && (
                       <span
                         className={cn(
-                          "shrink-0 rounded-sm bg-brand/10 px-1.5 py-0.5 text-[10px] font-bold text-brand",
+                          "shrink-0 rounded-sm bg-brand/10 px-1.5 py-0.5 text-[10px] font-bold text-brand-ink",
                           enter,
                         )}
                       >
@@ -351,7 +351,7 @@ export function StatusTrackMock({
           <li key={s} className="flex flex-col gap-1.5">
             <span
               className={cn(
-                "h-1.5 rounded-full transition-colors duration-500",
+                "h-1.5 rounded-full transition-colors duration-300",
                 i <= step ? "bg-brand" : "bg-navy-900/10",
               )}
             />
@@ -371,7 +371,7 @@ export function StatusTrackMock({
         className={cn(
           "mt-3 flex items-center gap-2 text-xs font-bold",
           enter,
-          step === steps.length - 1 ? "text-public-success" : "text-brand",
+          step === steps.length - 1 ? "text-public-success" : "text-brand-ink",
         )}
       >
         {step === steps.length - 1 ? (
@@ -434,7 +434,7 @@ export function MockCallMock() {
                 strokeLinecap="round"
                 pathLength={100}
                 strokeDasharray={`${score} 100`}
-                className="transition-[stroke-dasharray] duration-700"
+                className="transition-[stroke-dasharray] duration-400"
               />
             </svg>
             <span className="font-mono text-xs font-bold text-white">

@@ -1,15 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
-import type { LucideIcon } from "lucide-react";
 import {
-  ArrowRight,
   Check,
   ChevronDown,
   Minus,
-  MousePointerClick,
-  RefreshCcw,
-  UserPlus,
 } from "lucide-react";
-import { DotGridBackground } from "@/components/landing/dot-grid-background";
 import {
   EXTRA_USER_PRICE,
   MONTHS_PER_YEAR,
@@ -22,19 +17,16 @@ import {
 /* How billing works                                                  */
 /* ------------------------------------------------------------------ */
 
-const steps: { icon: LucideIcon; title: string; body: string }[] = [
+const steps: { title: string; body: string }[] = [
   {
-    icon: MousePointerClick,
     title: "Pick a plan",
     body: "Monthly or yearly. Review everything before checkout.",
   },
   {
-    icon: UserPlus,
     title: "Add your team",
     body: `Extra users are $${EXTRA_USER_PRICE} each per month on Team.`,
   },
   {
-    icon: RefreshCcw,
     title: "Adjust anytime",
     body: "Change plans, add or release seats, or cancel in settings.",
   },
@@ -42,33 +34,35 @@ const steps: { icon: LucideIcon; title: string; body: string }[] = [
 
 export function PricingSteps() {
   return (
-    <section className="relative isolate overflow-hidden bg-white px-5 py-16 sm:px-8 sm:py-24">
-      <DotGridBackground />
-      <div className="mx-auto max-w-6xl">
-        <h2 className="text-center text-3xl font-extrabold tracking-[-0.04em] text-navy-950 sm:text-5xl">
-          Simple from <span className="text-brand">day one.</span>
-        </h2>
-        <ol className="mt-12 grid gap-4 md:grid-cols-3">
-          {steps.map(({ icon: Icon, title, body }, index) => (
-            <li
-              key={title}
-              className="relative rounded-3xl border border-navy-900/8 bg-public-panel p-6 sm:p-8"
-            >
-              <span className="absolute top-6 right-6 font-mono text-xs text-navy-900/70">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span className="grid size-12 place-items-center rounded-2xl bg-white text-brand shadow-sm ring-1 ring-navy-900/5">
-                <Icon aria-hidden className="size-5" />
-              </span>
-              <h3 className="mt-4 text-lg font-extrabold text-navy-950">
-                {title}
-              </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-navy-900/75">
-                {body}
-              </p>
-            </li>
-          ))}
-        </ol>
+    <section className="section bg-white" aria-labelledby="billing-heading">
+      <div className="container-x grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
+        <div className="relative h-72 overflow-hidden rounded-[var(--round-xl)] sm:h-96 lg:h-[520px]">
+          <Image
+            src="/brand/pexels-rstephens-33404248.jpg"
+            alt="A roofer nailing asphalt shingles onto a roof."
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover object-[50%_40%]"
+          />
+        </div>
+
+        <div>
+          <h2 id="billing-heading" className="section-title max-w-[14ch]">
+            Billing that stays out of your way.
+          </h2>
+          <p className="section-lede mt-4 max-w-md">
+            No setup fees. You see the full price before checkout, and you
+            can change it whenever your team does.
+          </p>
+          <dl className="mt-8 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+            {steps.map(({ title, body }) => (
+              <div key={title} className="grid gap-1 py-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6">
+                <dt className="font-bold text-navy-950">{title}</dt>
+                <dd className="text-navy-900/75">{body}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
   );
@@ -134,20 +128,20 @@ function Value({ value }: { value: Cell }) {
 
 export function PricingCompare() {
   return (
-    <section className="relative isolate overflow-hidden bg-[#f370210d] px-5 py-16 sm:px-8 sm:py-24">
-      <DotGridBackground />
+    <section className="section bg-white">
+      <div className="container-x">
       <div className="mx-auto max-w-4xl">
         <h2
           id="compare-plans"
-          className="text-center text-3xl font-extrabold tracking-[-0.04em] text-navy-950 sm:text-5xl"
+          className="section-title"
         >
-          Compare <span className="text-brand">plans.</span>
+          Compare plans
         </h2>
         <div
           role="region"
           aria-labelledby="compare-plans"
           tabIndex={0}
-          className="mt-8 overflow-x-auto rounded-3xl border border-navy-900/8"
+          className="relative mt-8 overflow-x-auto rounded-[var(--round-xl)] border border-[var(--color-border)]"
         >
           <table className="w-full min-w-[520px] bg-white text-sm">
             <thead>
@@ -166,7 +160,7 @@ export function PricingCompare() {
                 </th>
                 <th
                   scope="col"
-                  className="w-[24%] bg-brand px-4 py-4 text-center font-extrabold text-navy-950"
+                  className="w-[24%] bg-navy-950 px-4 py-4 text-center font-extrabold text-white"
                 >
                   {plans.team.name}
                 </th>
@@ -184,7 +178,7 @@ export function PricingCompare() {
                   <td className="px-4 py-4 text-center">
                     <Value value={individual} />
                   </td>
-                  <td className="bg-brand/10 px-4 py-4 text-center">
+                  <td className="bg-[#fff7f1] px-4 py-4 text-center">
                     <Value value={team} />
                   </td>
                 </tr>
@@ -192,6 +186,7 @@ export function PricingCompare() {
             </tbody>
           </table>
         </div>
+      </div>
       </div>
     </section>
   );
@@ -208,7 +203,7 @@ const faqs = [
   },
   {
     q: "How do additional users work?",
-    a: `The Team plan includes 3 users. Each additional user is $${EXTRA_USER_PRICE} per month, and you can add or release seats as your crew changes.`,
+    a: `The Team plan includes 3 users. Each additional user is $${EXTRA_USER_PRICE} per month, and you can add or release seats as your team changes.`,
   },
   {
     q: "Can I upgrade from Individual to Team?",
@@ -225,15 +220,17 @@ const faqs = [
 ];
 
 export function PricingFaq() {
+  const half = Math.ceil(faqs.length / 2);
+  const columns = [faqs.slice(0, half), faqs.slice(half)];
+
   return (
-    <section className="relative isolate overflow-hidden bg-white px-5 py-16 sm:px-8 sm:py-24">
-      <DotGridBackground />
-      <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <div>
-          <h2 className="text-3xl font-extrabold tracking-[-0.04em] text-navy-950 sm:text-5xl">
-            Pricing <span className="text-brand">questions.</span>
+    <section className="section section--surface" aria-labelledby="pricing-faq-heading">
+      <div className="container-x">
+        <div className="grid gap-4 lg:grid-cols-2 lg:items-end lg:gap-16">
+          <h2 id="pricing-faq-heading" className="section-title">
+            Pricing questions
           </h2>
-          <p className="mt-4 max-w-sm text-base text-navy-900/75">
+          <p className="section-lede max-w-md">
             Still unsure which plan fits?{" "}
             <Link
               href="/contact"
@@ -244,24 +241,32 @@ export function PricingFaq() {
             .
           </p>
         </div>
-        <div className="space-y-3">
-          {faqs.map(({ q, a }, index) => (
-            <details
-              key={q}
-              open={index === 0}
-              className="group rounded-2xl border border-navy-900/15 bg-white"
-            >
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-6 py-4 text-base font-bold text-navy-950 hover:bg-public-panel [&::-webkit-details-marker]:hidden">
-                {q}
-                <ChevronDown
-                  aria-hidden
-                  className="size-5 shrink-0 text-navy-900/40 transition-transform group-open:rotate-180"
-                />
-              </summary>
-              <p className="px-6 pb-4 text-base leading-relaxed text-navy-900/75">
-                {a}
-              </p>
-            </details>
+
+        {/* Two independent columns (first half, second half): order holds
+            when stacked on mobile, and an open answer leaves no gap beside it. */}
+        <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-2">
+          {columns.map((column, col) => (
+            <div key={col} className="flex flex-col gap-4">
+              {column.map(({ q, a }, row) => (
+                <details
+                  key={q}
+                  name="pricing-faq"
+                  open={col === 0 && row === 0}
+                  className="group rounded-[var(--round-lg)] border border-[var(--color-border)] bg-white transition-colors open:border-navy-900/20"
+                >
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-base font-bold text-navy-950 hover:text-brand-ink [&::-webkit-details-marker]:hidden">
+                    {q}
+                    <ChevronDown
+                      aria-hidden
+                      className="size-5 shrink-0 text-navy-900/60 transition-transform group-open:rotate-180"
+                    />
+                  </summary>
+                  <p className="px-6 pb-6 text-base leading-relaxed text-[var(--color-text-muted)]">
+                    {a}
+                  </p>
+                </details>
+              ))}
+            </div>
           ))}
         </div>
       </div>

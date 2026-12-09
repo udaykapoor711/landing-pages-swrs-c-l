@@ -1,9 +1,5 @@
 {
   "tagline": "One workspace, from the first lead to the final invoice.",
-  "image": {
-    "src": "/brand/pexels-rstephens-33404248.jpg",
-    "alt": ""
-  },
   "navigation": {
     "label": "Footer navigation",
     "groups": [
@@ -17,6 +13,10 @@
           {
             "label": "Pricing",
             "href": "/pricing"
+          },
+          {
+            "label": "About us",
+            "href": "/about"
           }
         ]
       },
@@ -39,6 +39,10 @@
           {
             "label": "Log in",
             "href": "https://crm.getroofx.com/login"
+          },
+          {
+            "label": "Start free trial",
+            "href": "https://crm.getroofx.com/register"
           }
         ]
       }

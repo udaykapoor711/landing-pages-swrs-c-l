@@ -113,7 +113,7 @@ const sections: LegalSection[] = [
     title: "AI features",
     body: (
       <p>
-        AI features, including Roof Copilot / AI, provide suggestions that may
+        AI features, including Roof Copilot, provide suggestions that may
         be incomplete or inaccurate. Review responses and suggested actions
         before relying on them or confirming them. You remain responsible for
         decisions made using AI output.
@@ -185,7 +185,7 @@ export default function TermsPage() {
     <LegalPage
       title={
         <>
-          Terms of <span className="text-brand">service.</span>
+          Terms of <span className="text-brand-strong">service.</span>
         </>
       }
       description="The terms that apply when you use RoofX."

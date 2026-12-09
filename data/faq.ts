@@ -13,7 +13,7 @@ export const faqCategories: FaqCategory[] = [
       {
         question: "Who is RoofX built for?",
         answer:
-          "RoofX is built for roofing contractors who want leads, projects, field work, and customer updates connected in one workspace, from owner-operators to growing crews with office staff and subcontractors.",
+          "RoofX is built for roofing contractors who want leads, projects, field work, and customer updates connected in one workspace, from owner-operators to growing teams with office staff and subcontractors.",
       },
       {
         question: "What can I manage in RoofX?",
@@ -78,12 +78,12 @@ export const faqCategories: FaqCategory[] = [
     ],
   },
   {
-    title: "Roof Copilot / AI",
+    title: "Roof Copilot",
     questions: [
       {
-        question: "What is Roof Copilot / AI?",
+        question: "What is Roof Copilot?",
         answer:
-          "Roof Copilot / AI is an assistant built into the CRM. Ask in plain language to find leads, schedule visits, draft proposals, or check invoices, and it can use the record you are viewing as context.",
+          "Roof Copilot is an assistant built into the CRM. Ask in plain language to find leads, schedule visits, draft proposals, or check invoices, and it can use the record you are viewing as context.",
       },
       {
         question: "Does Roof Copilot act without asking me?",

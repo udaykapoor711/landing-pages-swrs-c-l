@@ -19,7 +19,7 @@ export default function RepairCompare({
   const id = useId();
 
   return (
-    <div className="group relative aspect-[31/26] overflow-hidden rounded-lg bg-navy-950 select-none">
+    <div className="group relative aspect-[31/26] overflow-hidden rounded-2xl bg-navy-950 select-none">
       <Image src={after.src} alt={after.alt} fill sizes={sizes} className="object-cover" />
       <div
         className="absolute inset-0"
@@ -28,10 +28,10 @@ export default function RepairCompare({
         <Image src={before.src} alt={before.alt} fill sizes={sizes} className="object-cover" />
       </div>
 
-      <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-navy-950/85 px-3 py-1 text-xs font-bold tracking-[0.12em] text-white uppercase">
+      <span className="pointer-events-none absolute top-3 left-3 rounded-md bg-navy-950/85 px-2.5 py-1 text-xs font-bold text-white">
         Before
       </span>
-      <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-brand px-3 py-1 text-xs font-bold tracking-[0.12em] text-navy-950 uppercase">
+      <span className="pointer-events-none absolute top-3 right-3 rounded-md bg-brand px-2.5 py-1 text-xs font-bold text-white">
         AI preview
       </span>
 

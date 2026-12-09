@@ -29,7 +29,7 @@ const channels = [
   {
     icon: CircleHelp,
     title: "Quick answers",
-    body: "Common questions about RoofX and Roof Copilot / AI.",
+    body: "Common questions about RoofX and Roof Copilot.",
     action: "Read the FAQ",
     href: "/faqs",
   },
@@ -37,19 +37,24 @@ const channels = [
 
 export default function ContactPage() {
   return (
-    <main className="public-page flex-1 bg-cream">
+    <main className="public-page flex-1 bg-white">
       <PageHero
         title={
           <>
-            Let&apos;s talk <span className="text-public-accent">roofing.</span>
+            Let&apos;s get your team <span className="text-brand-strong">set up.</span>
           </>
         }
-        description="Questions about RoofX, pricing, or getting your team set up? Send us a note and we'll get back to you."
+        description="Questions about RoofX, pricing, or moving your jobs over? Send us a note and a real person will get back to you."
+        image={{
+          src: "/brand/pexels-ennis-zhu-511510942-16209099.jpg",
+          alt: "A roofer in a safety harness working on a tiled roof.",
+          position: "object-[50%_35%]",
+        }}
       />
-      <section className="bg-white px-5 py-16 sm:px-8 sm:py-24">
-        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:gap-16">
-          <div className="rounded-3xl border border-navy-900/8 bg-public-panel p-6 sm:p-8">
-            <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-navy-950 sm:text-3xl">
+      <section className="section bg-white">
+        <div className="container-x grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:gap-16">
+          <div className="rounded-[var(--round-xl)] border border-[var(--color-border)] bg-white p-6 shadow-resting sm:p-10">
+            <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-navy-950">
               Send us a message
             </h2>
             <p className="mt-2 mb-8 text-base text-navy-900/80">
@@ -58,7 +63,7 @@ export default function ContactPage() {
             <ContactForm />
           </div>
 
-          <ul aria-label="Other ways to get help" className="space-y-4">
+          <ul aria-label="Other ways to get help" className="divide-y divide-[var(--color-border)] self-start overflow-hidden rounded-[var(--round-xl)] border border-[var(--color-border)] bg-[var(--color-surface)]">
             {channels.map(({ icon: Icon, title, body, action, href }) => {
               const external =
                 href.startsWith("http") || href.startsWith("mailto");
@@ -67,12 +72,10 @@ export default function ContactPage() {
               return (
                 <li
                   key={title}
-                  className="rounded-3xl border border-navy-900/8 bg-white p-6 shadow-[0_18px_50px_-36px_rgb(0_19_56/0.35)]"
+                  className="p-6"
                 >
-                  <span className="grid size-11 place-items-center rounded-2xl bg-public-peach text-public-accent">
-                    <Icon aria-hidden className="size-5" />
-                  </span>
-                  <h2 className="mt-4 text-lg font-bold text-navy-950">
+                  <h2 className="flex items-center gap-2 text-base font-bold text-navy-950">
+                    <Icon aria-hidden className="size-4 text-navy-900/60" />
                     {title}
                   </h2>
                   <p className="mt-1 text-sm text-navy-900/80">{body}</p>

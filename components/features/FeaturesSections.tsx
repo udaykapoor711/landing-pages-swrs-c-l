@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { DotGridBackground } from "@/components/landing/dot-grid-background";
 import { SectionHeading } from "@/components/features/FeatureRow";
 import { StatusTrackMock } from "@/components/features/mockups";
 
@@ -10,7 +9,7 @@ export const people = [
     title: "Homeowners",
     line: "Review, sign and pay. No account needed.",
     image: "/brand/crew-brick-house-roof.jpg",
-    alt: "A roofing crew replacing the roof of a large brick home, with ladders against the walls.",
+    alt: "A roofing team replacing the roof of a large brick home, with ladders against the walls.",
     position: "object-center",
     mock: (
       <StatusTrackMock
@@ -62,40 +61,34 @@ export function FeaturesPeople() {
     <section
       id="people"
       aria-labelledby="people-heading"
-      className="relative isolate scroll-mt-24 overflow-hidden bg-brand/5 px-4 py-16 sm:px-8 sm:py-24"
+      className="section section--surface scroll-mt-20"
     >
-      <DotGridBackground />
-      <div className="mx-auto max-w-6xl">
+      <div className="container-x">
         <SectionHeading
           id="people-heading"
           lede="Simple views for the people outside your office."
         >
-          Everyone in the loop.{" "}
-          <span className="text-brand">Nobody chasing.</span>
+          Everyone in the loop. Nobody chasing.
         </SectionHeading>
-        <ul className="mx-auto mt-12 grid max-w-xl gap-10 md:max-w-none md:grid-cols-3 md:gap-6">
+        <ul className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
           {people.map((p) => (
             <li key={p.title} className="group flex flex-col">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-navy-950">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--round-xl)] bg-navy-950">
                 <Image
                   src={p.image}
                   alt={p.alt}
                   fill
                   sizes="(min-width: 1152px) 368px, (min-width: 768px) 33vw, 100vw"
-                  className={`object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none ${p.position}`}
-                />
-                <span
-                  aria-hidden
-                  className="absolute inset-0 bg-linear-to-t from-navy-950/40 via-transparent to-transparent"
+                  className={`object-cover ${p.position}`}
                 />
               </div>
-              <div className="relative -mt-14 mx-3 transition-transform duration-300 ease-out group-hover:-translate-y-1 motion-reduce:transition-none">
+              <div className="relative -mt-14 mx-3 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 motion-reduce:transition-none">
                 {p.mock}
               </div>
-              <h3 className="mt-6 text-xl font-extrabold tracking-[-0.02em] text-navy-950 sm:text-2xl">
+              <h3 className="mt-6 text-lg font-bold text-navy-950">
                 {p.title}
               </h3>
-              <p className="mt-1 text-sm leading-relaxed text-navy-900/75 sm:text-base">
+              <p className="mt-1 text-sm leading-relaxed text-[var(--color-text-muted)]">
                 {p.line}
               </p>
             </li>

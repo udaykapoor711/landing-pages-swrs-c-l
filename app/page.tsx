@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import HomeHero from "@/components/home/HomeHero";
-import HomeConnected from "@/components/home/HomeConnected";
+import HomeExplorer from "@/components/home/HomeExplorer";
+import HomeStatement from "@/components/home/HomeStatement";
 import HomeFaq from "@/components/home/HomeFaq";
-import HomeJobTimeline from "@/components/home/HomeJobTimeline";
 import HomeRoles from "@/components/home/HomeRoles";
 import HomeDamageScan from "@/components/home/HomeDamageScan";
 import HomePricing from "@/components/home/HomePricing";
 
-const title = "RoofX | AI-powered roofing CRM and field operations";
+const title = "RoofX | The roofing CRM that helps you win more roofs";
 const description =
-  "Keep leads, jobs, crews, and customers moving together in one roofing CRM, from the first call to the final invoice.";
+  "Keep leads, jobs, teams, and customers moving together in one roofing CRM, from the first call to the final invoice.";
 const ogImage = {
   url: "/og/roofx-home.jpg",
   width: 1200,
@@ -40,11 +40,11 @@ export default function Home() {
   return (
     <main className="home public-page">
       <HomeHero />
-      <HomeJobTimeline />
-      <HomeRoles />
+      <HomeStatement />
+      <HomeExplorer />
       <HomeDamageScan />
+      <HomeRoles />
       <HomePricing />
-      <HomeConnected />
       <HomeFaq />
     </main>
   );

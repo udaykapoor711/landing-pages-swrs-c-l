@@ -21,20 +21,22 @@ const findings = [
   { label: "Broken tiles", top: 68, left: 10, width: 26, height: 27 },
 ];
 
-function StepLabel({ n, children }: { n: string; children: string }) {
+function StepTitle({ n, children }: { n: string; children: string }) {
   return (
-    <p className="text-xs font-bold tracking-[0.16em] text-brand uppercase">
-      Step {n} <span aria-hidden className="text-navy-900/60">·</span>{" "}
-      <span className="text-navy-900/75">{children}</span>
-    </p>
+    <h3 className="flex items-center gap-3 text-lg font-bold text-navy-950">
+      <span className="grid size-7 shrink-0 place-items-center rounded-md bg-navy-950 text-sm text-white tabular-nums">
+        {n}
+      </span>
+      {children}
+    </h3>
   );
 }
 
 function Badge({ tone, children }: { tone: "dark" | "brand"; children: string }) {
   return (
     <span
-      className={`absolute top-3 left-3 rounded-full px-3 py-1 text-xs font-bold tracking-[0.12em] uppercase ${
-        tone === "dark" ? "bg-navy-950/85 text-white" : "bg-brand text-navy-950"
+      className={`absolute top-3 left-3 rounded-md px-2.5 py-1 text-xs font-bold ${
+        tone === "dark" ? "bg-navy-950/85 text-white" : "bg-brand text-white"
       }`}
     >
       {children}
@@ -44,7 +46,7 @@ function Badge({ tone, children }: { tone: "dark" | "brand"; children: string })
 
 function SummaryVisual() {
   return (
-    <div className="relative aspect-[31/26] overflow-hidden rounded-lg bg-navy-950">
+    <div className="relative aspect-[31/26] overflow-hidden rounded-2xl bg-navy-950">
       <Image
         src={inspectionPhoto.src}
         alt={inspectionPhoto.alt}
@@ -79,7 +81,7 @@ function SummaryVisual() {
 
 function ScanVisual() {
   return (
-    <div className="relative aspect-[31/26] overflow-hidden rounded-lg bg-navy-950">
+    <div className="relative aspect-[31/26] overflow-hidden rounded-2xl bg-navy-950">
       <Image
         src={inspectionPhoto.src}
         alt="The same inspection photo with three damaged areas outlined and labeled by Roof Copilot."
@@ -100,12 +102,12 @@ function ScanVisual() {
             height: `${f.height}%`,
           }}
         >
-          <span className="absolute -top-6 -left-0.5 rounded-sm bg-brand px-2 py-1 text-xs leading-none font-bold whitespace-nowrap text-navy-950">
+          <span className="absolute -top-6 -left-0.5 rounded-sm bg-brand px-2 py-1 text-xs leading-none font-bold whitespace-nowrap text-white">
             {i + 1} · {f.label}
           </span>
         </div>
       ))}
-      <span className="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-brand px-3 py-1 text-xs font-bold tracking-[0.12em] text-navy-950 uppercase">
+      <span className="absolute top-3 right-3 flex items-center gap-1 rounded-md bg-brand px-2.5 py-1 text-xs font-bold text-white">
         <ScanSearch aria-hidden className="size-3.5" />
         {findings.length} issues
       </span>
@@ -115,34 +117,25 @@ function ScanVisual() {
 
 export default function HomeDamageScan() {
   return (
-    <section
-      aria-labelledby="damage-scan-heading"
-      className="relative isolate bg-brand/5 px-4 py-16 sm:px-8 sm:py-24"
-    >
-      <div className="mx-auto max-w-6xl">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2
-            id="damage-scan-heading"
-            className="text-3xl font-extrabold tracking-[-0.04em] text-balance text-navy-950 sm:text-5xl"
-          >
-            Spot the damage. <span className="text-brand">Show the fix.</span>
+    <section aria-labelledby="damage-scan-heading" className="section section--surface">
+      <div className="container-x">
+        <div className="grid gap-4 lg:grid-cols-2 lg:items-end lg:gap-16">
+          <h2 id="damage-scan-heading" className="section-title max-w-xl">
+            Show homeowners the damage. Close the job on the spot.
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-navy-900/75 sm:text-lg">
-            Start with one inspection photo. Roof Copilot writes it up, marks
-            every problem, and shows the homeowner what their new roof will
-            look like.
+          <p className="section-lede max-w-xl">
+            Snap one inspection photo. Roof Copilot writes it up, marks every
+            problem, and shows the homeowner what their new roof will look
+            like, before you leave the driveway.
           </p>
         </div>
 
-        <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-6">
+        <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
           <li>
             <SummaryVisual />
             <div className="mt-5">
-              <StepLabel n="01">Photo summary</StepLabel>
-              <h3 className="mt-2 text-xl font-extrabold tracking-[-0.02em] text-navy-950">
-                Upload a photo, get the rundown
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-navy-900/75">
+              <StepTitle n="1">Upload a photo, get the rundown</StepTitle>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">
                 Add an inspection photo and Copilot explains what&apos;s on the
                 roof in words a homeowner understands.
               </p>
@@ -152,11 +145,8 @@ export default function HomeDamageScan() {
           <li>
             <ScanVisual />
             <div className="mt-5">
-              <StepLabel n="02">Damage scan</StepLabel>
-              <h3 className="mt-2 text-xl font-extrabold tracking-[-0.02em] text-navy-950">
-                Each problem outlined and named
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-navy-900/75">
+              <StepTitle n="2">Each problem outlined and named</StepTitle>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">
                 Copilot boxes every issue it finds right on the photo, so
                 nothing slips out of the estimate.
               </p>
@@ -166,11 +156,8 @@ export default function HomeDamageScan() {
           <li>
             <RepairCompare before={inspectionPhoto} after={finishedPhoto} sizes={SIZES} />
             <div className="mt-5">
-              <StepLabel n="03">Repair preview</StepLabel>
-              <h3 className="mt-2 text-xl font-extrabold tracking-[-0.02em] text-navy-950">
-                Let homeowners see the new roof
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-navy-900/75">
+              <StepTitle n="3">Let homeowners see the new roof</StepTitle>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">
                 Drag the handle, or use your arrow keys, to show the finished
                 job before a single tile comes off.
               </p>

@@ -1,71 +1,62 @@
-/* Site-wide free-trial band that sits directly above the footer. A navy card
-   with the orange accent; spacing above it replaces the footer's top margin.
-   Tokens from globals.css. */
+/* Site-wide free-trial band above the footer: a job-site photo under a navy
+   tint, copy on the left. Tokens from globals.css. */
 .section {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  width: 100%;
   background: #fff;
-  padding: var(--space-64) max(var(--space-16), (100% - var(--container)) / 2)
-    var(--space-48);
+  padding-block: var(--space-48) var(--space-64);
+}
+
+.frame {
+  width: 100%;
+  max-width: 1392px;
+  margin-inline: auto;
+  padding-inline: var(--space-16);
 }
 
 .card {
   position: relative;
   isolation: isolate;
-  display: grid;
-  gap: var(--space-32);
   overflow: hidden;
-  padding: var(--space-48) var(--space-24);
-  border-radius: var(--round-lg);
+  padding: var(--space-64) var(--space-24);
+  border-radius: var(--round-xl);
   background: var(--color-navy);
   color: #fff;
-  box-shadow: var(--elev-2);
+}
+
+.photo {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 50% 45%;
 }
 
 .card::before {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    radial-gradient(circle at 100% 0%, rgb(243 112 33 / 35%), transparent 55%),
-    radial-gradient(circle, rgb(255 255 255 / 10%) 1px, transparent 1px);
-  background-size: auto, var(--space-24) var(--space-24);
+  background: rgb(0 35 90 / 72%);
   content: "";
 }
 
 .copy {
   display: grid;
   gap: var(--space-16);
-  max-width: 36rem;
-}
-
-.eyebrow {
-  justify-self: start;
-  padding: var(--space-4) var(--space-12);
-  border-radius: var(--round-pill);
-  background: rgb(243 112 33 / 18%);
-  color: #ffb27f;
-  font-size: var(--type-small);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  max-width: 40rem;
 }
 
 .title {
-  font-size: var(--type-h2);
+  font-size: 36px;
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 .accent {
-  color: var(--color-action);
+  color: #ff9a5c;
 }
 
 .lede {
-  color: rgb(255 255 255 / 82%);
+  max-width: 32rem;
+  color: rgb(255 255 255 / 85%);
   font-size: var(--type-body-l);
   line-height: 1.6;
 }
@@ -75,16 +66,17 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-12);
+  margin-top: var(--space-8);
 }
 
-.secondary {
-  border-color: rgb(255 255 255 / 40%);
+.card .secondary {
+  border-color: rgb(255 255 255 / 45%);
   color: #fff;
 }
 
-.secondary:hover {
+.card .secondary:hover {
   border-color: #fff;
-  background: rgb(255 255 255 / 8%);
+  background: rgb(255 255 255 / 10%);
 }
 
 .card :global(.button):focus-visible {
@@ -92,29 +84,26 @@
 }
 
 @media (min-width: 768px) {
-  .section {
-    padding-block: var(--space-96) var(--space-64);
-    padding-inline: max(var(--space-24), (100% - var(--container)) / 2);
+  .frame {
+    padding-inline: var(--space-24);
   }
 
   .card {
-    padding: var(--space-64);
+    padding: var(--space-96) var(--space-64);
   }
 
   .title {
-    font-size: var(--type-display-sm);
+    font-size: 56px;
   }
 }
 
 @media (min-width: 1024px) {
-  .card {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: var(--space-48);
+  .section {
+    padding-block: var(--space-64) var(--space-96);
   }
 
-  .actions {
-    justify-content: flex-end;
+  .card {
+    padding: 120px var(--space-96);
   }
 }
 
@@ -123,11 +112,3 @@
     flex: 1;
   }
 }
-:global(main[data-page="feature-2"]) ~ .section .eyebrow {
-  display: none;
-}
-
-:global(main[data-page="feature-2"]) ~ .section :global(.button) {
-  border-radius: 4px;
-}
-

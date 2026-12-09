@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { FaqBrowser } from "@/components/landing/faq-browser";
 import { PageHero } from "@/components/landing/page-hero";
 import { faqCategories } from "@/data/faq";
@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 
 export const metadata = publicMetadata(
   "FAQ",
-  "Answers about RoofX: insurance jobs, proposals, scheduling, homeowners, subcontractors, Roof Copilot / AI, team training, and plans.",
+  "Answers about RoofX: insurance jobs, proposals, scheduling, homeowners, subcontractors, Roof Copilot, team training, and plans.",
   "/faqs",
 );
 
@@ -36,20 +36,24 @@ export default function FaqPage() {
       <PageHero
         title={
           <>
-            Frequently asked <span className="text-brand">questions.</span>
+            Everything you want to know <span className="text-brand-strong">before you switch.</span>
           </>
         }
-        description="How RoofX works for your office, your crews, your subcontractors, and the homeowners you build for."
-        background="white"
+        description="How RoofX works for your office, your field team, your subcontractors, and the homeowners you build for."
+        image={{
+          src: "/brand/pexels-jim-mclain-195344095-11467876.jpg",
+          alt: "Workers laying clay tiles across a large roof.",
+          position: "object-[50%_40%]",
+        }}
         actions={
           <>
+            <a href={site.registerUrl} className="button button--primary button--lg">
+              Start free trial
+              <ArrowRight aria-hidden="true" className="button__icon" />
+            </a>
             <Link href="/contact" className="button button--secondary button--lg">
               Contact us
             </Link>
-            <a href={site.registerUrl} className="button button--primary button--lg">
-              Get started
-              <ArrowUpRight aria-hidden="true" className="button__icon" />
-            </a>
           </>
         }
       />

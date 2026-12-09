@@ -8,7 +8,6 @@ import {
   type ReactNode,
 } from "react";
 import Image from "next/image";
-import { DotGridBackground } from "@/components/landing/dot-grid-background";
 import {
   BarChart3,
   Bell,
@@ -75,7 +74,7 @@ function Tile({
 
 const pill = {
   success: "bg-public-success-panel text-public-success",
-  brand: "bg-brand/10 text-brand",
+  brand: "bg-brand/10 text-brand-ink",
   neutral: "bg-public-panel text-navy-950",
 } as const;
 
@@ -357,7 +356,7 @@ const homeownerScreen = (
               className={cn(
                 "rounded-md px-2 py-2 text-center text-xs font-bold",
                 i === 1
-                  ? "bg-brand/10 text-brand ring-2 ring-brand"
+                  ? "bg-brand/10 text-brand-ink ring-2 ring-brand"
                   : "bg-public-panel text-navy-950",
               )}
             >
@@ -484,18 +483,14 @@ export default function FeaturesDashboards() {
     <section
       id="dashboards"
       aria-labelledby="dashboards-heading"
-      className="relative isolate scroll-mt-24 overflow-hidden bg-white px-4 py-16 sm:px-8 sm:py-24"
+      className="section scroll-mt-20 bg-white"
     >
-      <DotGridBackground />
-      <div className="mx-auto max-w-6xl">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2
-            id="dashboards-heading"
-            className="text-3xl font-extrabold tracking-[-0.04em] text-balance text-navy-950 sm:text-5xl"
-          >
-            A dashboard for <span className="text-brand">every role.</span>
+      <div className="container-x">
+        <div className="grid gap-4 lg:grid-cols-2 lg:items-end lg:gap-16">
+          <h2 id="dashboards-heading" className="section-title max-w-xl">
+            A dashboard for every role.
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-navy-900/75 sm:text-lg">
+          <p className="section-lede max-w-xl">
             Everyone signs in to the view that fits their job. Homeowners just
             open a link.
           </p>
@@ -506,10 +501,9 @@ export default function FeaturesDashboards() {
           role="tablist"
           aria-label="Dashboards"
           onKeyDown={onKeyDown}
-          className="mt-12 grid grid-cols-2 justify-center border-b border-navy-900/10 sm:flex sm:flex-wrap"
+          className="mt-10 grid grid-cols-2 border-b border-[var(--color-border)] sm:flex sm:flex-wrap"
         >
           {roles.map((r, i) => {
-            const Icon = r.icon;
             const selected = i === active;
             return (
               <button
@@ -525,17 +519,13 @@ export default function FeaturesDashboards() {
                 tabIndex={selected ? 0 : -1}
                 onClick={() => setActive(i)}
                 className={cn(
-                  "-mb-px inline-flex min-h-12 items-center justify-center gap-2 border-b-[3px] px-3 py-3 text-sm font-bold transition-colors duration-200 sm:px-6 sm:text-base",
+                  "-mb-px inline-flex min-h-12 items-center justify-center gap-2 border-b-2 px-3 py-3 text-sm font-bold transition-colors duration-200 sm:px-5",
                   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-950",
                   selected
                     ? "border-brand text-navy-950"
-                    : "border-transparent text-navy-900/75 hover:bg-public-panel hover:text-navy-950",
+                    : "border-transparent text-navy-900/70 hover:text-navy-950",
                 )}
               >
-                <Icon
-                  aria-hidden
-                  className={cn("size-[18px]", selected ? "text-brand" : "text-navy-900/50")}
-                />
                 {r.label}
               </button>
             );
@@ -553,10 +543,10 @@ export default function FeaturesDashboards() {
             key={role.key}
             className="lg:col-span-4 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-300"
           >
-            <span className="inline-block rounded-full bg-brand/10 px-3 py-1 text-xs font-bold text-brand">
+            <span className="inline-block rounded-md bg-brand/10 px-2.5 py-1 text-xs font-bold text-brand-ink">
               {role.access}
             </span>
-            <h3 className="mt-4 text-3xl font-extrabold tracking-[-0.04em] text-balance text-navy-950 sm:text-4xl">
+            <h3 className="mt-4 text-2xl font-extrabold tracking-[-0.02em] text-balance text-navy-950 sm:text-3xl">
               {role.label}
             </h3>
             <p className="mt-3 text-base leading-relaxed text-navy-900/75 sm:text-lg">
@@ -572,7 +562,7 @@ export default function FeaturesDashboards() {
                     key={item}
                     className="flex items-center gap-2.5 text-sm font-semibold text-navy-950"
                   >
-                    <span className="grid size-5 place-items-center rounded-full bg-brand/10 text-brand">
+                    <span className="grid size-5 place-items-center rounded-full bg-brand/10 text-brand-ink">
                       <Check aria-hidden className="size-3" strokeWidth={3} />
                     </span>
                     {item}
@@ -586,16 +576,11 @@ export default function FeaturesDashboards() {
           <div
             role="img"
             aria-label={`Preview of the ${role.label.toLowerCase()} dashboard.`}
-            className="overflow-hidden rounded-lg border border-navy-900/10 bg-white shadow-raised lg:col-span-8"
+            className="overflow-hidden rounded-[var(--round-xl)] border border-navy-900/10 bg-white shadow-raised lg:col-span-8"
           >
             <div aria-hidden="true">
               {/* Window bar */}
               <div className="flex items-center gap-3 bg-navy-950 px-4 py-3 text-white">
-                <span className="flex gap-1.5">
-                  <span className="size-2.5 rounded-full bg-white/25" />
-                  <span className="size-2.5 rounded-full bg-white/25" />
-                  <span className="size-2.5 rounded-full bg-white/25" />
-                </span>
                 <p className="min-w-0 flex-1 truncate text-sm font-bold">
                   {role.window}
                 </p>

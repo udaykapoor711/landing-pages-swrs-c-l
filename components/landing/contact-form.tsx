@@ -8,7 +8,7 @@ import { site } from "@/lib/site"
 const topics = ["Sales & demo", "Support", "Billing", "Partnerships", "Other"]
 
 const fieldClass =
-  "mt-2 min-h-11 w-full rounded-xl border border-navy-900/45 bg-white px-4 py-3 text-base text-navy-950 transition-colors placeholder:text-navy-900/70 focus:border-public-accent focus:outline-2 focus:outline-offset-2 focus:outline-public-accent"
+  "mt-2 min-h-11 w-full rounded-lg border border-navy-900/25 bg-white px-4 py-3 text-base text-navy-950 transition-colors placeholder:text-navy-900/70 focus:border-public-accent focus:outline-2 focus:outline-offset-2 focus:outline-public-accent"
 const labelClass = "text-sm font-semibold text-navy-950"
 
 export function ContactForm() {
@@ -67,7 +67,7 @@ export function ContactForm() {
         <textarea name="message" required rows={5} placeholder="Tell us a bit about your team and what you need." className={`${fieldClass} resize-y`} />
       </label>
       <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
-        <button type="submit" className="button button--primary button--sm">
+        <button type="submit" className="button button--primary">
           Send message <Send aria-hidden className="size-4" />
         </button>
         <p role="status" className="text-xs text-navy-900/75">

@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import navbarContent from "@/data/navbar.json";
 
@@ -37,6 +36,7 @@ export default function Navbar() {
 
   return (
     <header className="site-header">
+      <div className="container-x">
       <nav ref={navRef} className="site-nav" aria-label="Main navigation">
         <Link
           className="site-nav__brand"
@@ -102,11 +102,11 @@ export default function Navbar() {
               onClick={() => setMenuOpen(false)}
             >
               {navbarContent.actions.getStarted.label}
-              <ArrowUpRight aria-hidden="true" className="button__icon" />
             </Link>
           </div>
         </div>
       </nav>
+      </div>
     </header>
   );
 }

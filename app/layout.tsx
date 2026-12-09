@@ -4,7 +4,6 @@ import Navbar from "@/components/Navbar";
 import SiteFooter from "@/components/SiteFooter";
 import TrialCta from "@/components/TrialCta";
 import { PageLoader } from "@/components/page-loader";
-import { ScrollTextReveal } from "@/components/scroll-text-reveal";
 import "./globals.css";
 
 const redHatDisplay = Red_Hat_Display({
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://getroofx.com"),
   title: "RoofX | AI-powered roofing CRM and field operations",
   description:
-    "Keep leads, jobs, crews, and customers moving together in one roofing CRM, from the first call to the final invoice.",
+    "Keep leads, jobs, teams, and customers moving together in one roofing CRM, from the first call to the final invoice.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -38,7 +37,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <TrialCta />
         <SiteFooter />
-        <ScrollTextReveal />
       </body>
     </html>
   );

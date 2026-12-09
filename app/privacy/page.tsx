@@ -78,8 +78,8 @@ const sections: LegalSection[] = [
     title: "AI features",
     body: (
       <p>
-        Features such as Roof Copilot / AI and training tools may process the
-        content you submit to generate responses. When Roof Copilot / AI
+        Features such as Roof Copilot and training tools may process the
+        content you submit to generate responses. When Roof Copilot
         prepares an action for you, such as creating an appointment, you can
         approve or cancel it before it is carried out. Some AI and voice
         features rely on trusted third-party providers that process data on our
@@ -179,7 +179,7 @@ export default function PrivacyPage() {
     <LegalPage
       title={
         <>
-          Privacy <span className="text-brand">policy.</span>
+          Privacy <span className="text-brand-strong">policy.</span>
         </>
       }
       description="How we collect, use, and protect your information."

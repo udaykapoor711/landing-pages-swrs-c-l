@@ -20,8 +20,8 @@ export const plans = {
     price: 149,
     includedUsers: 3,
     seats: "3 users included",
-    description: "Shared tools for a growing crew.",
-    badge: "For crews",
+    description: "Shared tools for a growing team.",
+    badge: null,
     features: ["Everything in Individual", "Role-based team access", "Shared schedules and customer records"],
   },
 } as const

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const destinations = [
   { href: "/features", label: "Features", detail: "See what RoofX does" },
-  { href: "/pricing", label: "Pricing", detail: "Plans for every crew size" },
+  { href: "/pricing", label: "Pricing", detail: "Plans for every team size" },
   { href: "/faqs", label: "FAQs", detail: "Quick answers" },
   { href: "/contact", label: "Contact", detail: "Talk to our team" },
 ];
@@ -57,7 +57,7 @@ export default function NotFound() {
         id="not-found-title"
         title={
           <>
-            This page fell <span className="text-public-accent">off the roof.</span>
+            This page fell <span className="text-brand-strong">off the roof.</span>
           </>
         }
         description="The page you're looking for doesn't exist or has moved. Let's get you back on solid ground."

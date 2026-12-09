@@ -137,7 +137,7 @@ export function HeroCopilotFlow() {
                         active
                           ? "bg-brand text-navy-950"
                           : done
-                            ? "bg-public-peach text-brand"
+                            ? "bg-public-peach text-brand-ink"
                             : "bg-public-panel text-navy-900/60 group-hover:text-navy-950",
                       )}
                     >
@@ -208,7 +208,7 @@ export function HeroCopilotFlow() {
                   className={cn(
                     "rounded-full px-2 py-1 text-xs font-bold",
                     index === 0
-                      ? "bg-brand/10 text-brand"
+                      ? "bg-brand/10 text-brand-ink"
                       : "bg-public-panel text-navy-900",
                     enter,
                   )}

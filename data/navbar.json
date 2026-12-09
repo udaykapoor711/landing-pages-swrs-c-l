@@ -5,16 +5,35 @@
     "href": "/"
   },
   "links": [
-    { "label": "Home", "href": "/" },
-    { "label": "Features", "href": "/features" },
-    { "label": "Pricing", "href": "/pricing" },
-    { "label": "FAQs", "href": "/faqs" }
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Features",
+      "href": "/features"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing"
+    },
+    {
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "label": "FAQs",
+      "href": "/faqs"
+    }
   ],
   "actions": {
     "getStarted": {
-      "label": "Get started",
+      "label": "Start free trial",
       "href": "https://crm.getroofx.com/register"
     },
-    "login": { "label": "Log in", "href": "https://crm.getroofx.com/login" }
+    "login": {
+      "label": "Log in",
+      "href": "https://crm.getroofx.com/login"
+    }
   }
 }

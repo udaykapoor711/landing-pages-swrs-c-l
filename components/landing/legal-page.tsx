@@ -6,12 +6,12 @@ export type LegalSection = { id: string; title: string; body: ReactNode }
 
 export function LegalPage({ title, description, sections }: { title: ReactNode; description: string; sections: LegalSection[] }) {
   return (
-    <main className="public-page flex-1 bg-cream">
+    <main className="public-page flex-1 bg-white">
       <PageHero title={title} description={description} background="white" />
-      <section className="bg-white px-4 py-16 md:px-8 md:py-24">
-        <div className="mx-auto grid max-w-(--container) gap-12 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-16">
-          <nav aria-label="On this page" className="lg:sticky lg:top-28 lg:max-h-[calc(100dvh-8rem)] lg:self-start lg:overflow-y-auto lg:p-1">
-            <p className="text-xs font-bold tracking-[0.16em] text-navy-900/75 uppercase">On this page</p>
+      <section className="section bg-white">
+        <div className="container-x grid gap-12 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-16">
+          <nav aria-label="On this page" className="lg:sticky lg:top-24 lg:max-h-[calc(100dvh-8rem)] lg:self-start lg:overflow-y-auto lg:p-1">
+            <p className="text-sm font-semibold text-navy-950">On this page</p>
             <ol className="mt-4 text-sm">
               {sections.map(({ id, title }, index) => (
                 <li key={id}>
@@ -28,7 +28,7 @@ export function LegalPage({ title, description, sections }: { title: ReactNode; 
           <article className="max-w-[68ch] space-y-12">
             {sections.map(({ id, title, body }, index) => (
               <section key={id} id={id} className="scroll-mt-28">
-                <h2 className="flex items-baseline gap-3 text-2xl font-extrabold tracking-[-0.03em] text-navy-950 sm:text-3xl">
+                <h2 className="flex items-baseline gap-3 text-xl font-extrabold tracking-[-0.02em] text-navy-950 sm:text-2xl">
                   <span aria-hidden className="text-sm font-medium text-public-accent tabular-nums">{String(index + 1).padStart(2, "0")}</span>
                   {title}
                 </h2>

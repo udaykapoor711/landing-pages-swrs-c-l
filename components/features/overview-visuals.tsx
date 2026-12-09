@@ -182,7 +182,7 @@ const adjustmentRows = [
 
 const toneClass = {
   success: "bg-public-success-panel text-public-success",
-  brand: "bg-brand/10 text-brand",
+  brand: "bg-brand/10 text-brand-ink",
   neutral: "bg-public-panel text-navy-900",
 } as const;
 
@@ -293,17 +293,18 @@ export function SequenceVisual() {
       ref={ref}
       role="img"
       aria-label="A project card moving through the pipeline stages from Lead to Paid."
+      className="h-full"
     >
-      <div aria-hidden="true" className="grid grid-cols-5 gap-2">
+      <div aria-hidden="true" className="grid h-full grid-cols-5 gap-2">
         {stages.map((stage, col) => (
           <div
             key={stage}
-            className="flex min-h-32 flex-col gap-2 rounded-md bg-public-panel p-2"
+            className="flex h-full min-h-32 flex-col gap-2 rounded-md bg-public-panel p-2"
           >
             <span
               className={cn(
                 "truncate text-xs font-bold transition-colors duration-200",
-                col === step ? "text-brand" : "text-navy-900/75",
+                col === step ? "text-brand-ink" : "text-navy-900/75",
               )}
             >
               {stage}
@@ -329,6 +330,12 @@ export function SequenceVisual() {
                 <span className="mt-1.5 block h-1.5 w-1/2 rounded-full bg-navy-900/10" />
               </span>
             )}
+            {[0, 1].slice(0, 2 - (col % 2)).map((n) => (
+              <span key={n} className="rounded-sm bg-white/70 p-2 ring-1 ring-navy-900/5">
+                <span className="block h-1.5 w-2/3 rounded-full bg-navy-900/10" />
+                <span className="mt-1.5 block h-1.5 w-2/5 rounded-full bg-navy-900/5" />
+              </span>
+            ))}
           </div>
         ))}
       </div>
@@ -363,7 +370,7 @@ export function AiProposalVisual() {
           </span>
           <span className="relative h-1 flex-1 overflow-hidden rounded-full bg-navy-900/10">
             <span
-              className="absolute inset-y-0 left-0 rounded-full bg-brand transition-[width] duration-700 ease-out"
+              className="absolute inset-y-0 left-0 rounded-full bg-brand transition-[width] duration-400 ease-out"
               style={{ width: `${(step / 3) * 100}%` }}
             />
           </span>
@@ -372,7 +379,7 @@ export function AiProposalVisual() {
               "shrink-0 rounded-full px-2 py-1 text-xs font-bold whitespace-nowrap transition-colors duration-200",
               step === 3
                 ? "bg-public-success-panel text-public-success"
-                : "bg-brand/10 text-brand",
+                : "bg-brand/10 text-brand-ink",
             )}
           >
             {step === 3 ? "Draft ready" : "Reading scope"}

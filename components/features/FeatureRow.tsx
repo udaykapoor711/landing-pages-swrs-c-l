@@ -35,7 +35,7 @@ export function FeatureRow({
           {points.map((point) => (
             <li
               key={point}
-              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-navy-950 ring-1 ring-navy-900/10"
+              className="inline-flex items-center gap-1.5 rounded-md bg-white px-3 py-1.5 text-sm font-semibold text-navy-950 ring-1 ring-navy-900/10"
             >
               <Check
                 aria-hidden
@@ -62,18 +62,11 @@ export function SectionHeading({
   lede?: string;
 }) {
   return (
-    <div className="mx-auto max-w-2xl text-center">
-      <h2
-        id={id}
-        className="text-3xl font-extrabold tracking-[-0.04em] text-balance text-navy-950 sm:text-5xl"
-      >
+    <div className="grid gap-4 lg:grid-cols-2 lg:items-end lg:gap-16">
+      <h2 id={id} className="section-title max-w-xl">
         {children}
       </h2>
-      {lede && (
-        <p className="mt-4 text-base leading-relaxed text-navy-900/75 sm:text-lg">
-          {lede}
-        </p>
-      )}
+      {lede && <p className="section-lede max-w-xl">{lede}</p>}
     </div>
   );
 }

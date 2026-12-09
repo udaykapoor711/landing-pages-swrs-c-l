@@ -1,23 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import footerContent from "@/data/footer.json";
+import { site } from "@/lib/site";
 import { getCopyrightYear } from "@/lib/copyright-year";
 import styles from "./SiteFooter.module.css";
 
 export default async function SiteFooter() {
-  const { tagline, image, navigation, logo, legal } = footerContent;
+  const { tagline, navigation, logo, legal } = footerContent;
   const year = await getCopyrightYear();
 
   return (
     <footer className={styles.footer}>
-      {/* Decorative background photo; a navy overlay keeps text readable. */}
-      <Image
-        src={image.src}
-        alt={image.alt}
-        fill
-        sizes="(min-width: 1440px) 1440px, 100vw"
-        className={styles.background}
-      />
       <div className={styles.main}>
         <div className={styles.brand}>
           <Link className={styles.logo} href={logo.href}>
@@ -29,6 +22,9 @@ export default async function SiteFooter() {
             />
           </Link>
           <p className={styles.tagline}>{tagline}</p>
+          <a className={styles.email} href={`mailto:${site.contactEmail}`}>
+            {site.contactEmail}
+          </a>
         </div>
 
         <nav className={styles.navigation} aria-label={navigation.label}>
@@ -38,7 +34,7 @@ export default async function SiteFooter() {
               <ul className={styles.links}>
                 {links.map(({ label, href }) => (
                   <li key={href}>
-                    <Link href={href}>{label}</Link>
+                    {href.startsWith("http") ? <a href={href}>{label}</a> : <Link href={href}>{label}</Link>}
                   </li>
                 ))}
               </ul>
