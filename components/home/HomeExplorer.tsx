@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { useSectionReveal } from "@/components/home/use-home-motion";
 import { cn } from "@/lib/utils";
 
 type Row = { title: string; detail: string; status: string; tone: "success" | "brand" | "neutral" };
@@ -117,11 +118,14 @@ const toneClass: Record<Row["tone"], string> = {
 const STEP_MS = 6000;
 
 export default function HomeExplorer() {
+  const sectionRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(false);
   const [reduced, setReduced] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+
+  useSectionReveal(sectionRef, { stagger: 0.08, y: 24 });
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -153,15 +157,16 @@ export default function HomeExplorer() {
 
   return (
     <section
+      ref={sectionRef}
       aria-labelledby="explorer-heading"
       className="section bg-dots-dark bg-navy-950 text-white"
     >
       <div className="container-x">
         <div className="grid gap-4 lg:grid-cols-2 lg:items-end lg:gap-16">
-          <h2 id="explorer-heading" className="section-title max-w-xl !text-white">
+          <h2 id="explorer-heading" data-reveal className="section-title max-w-xl !text-white">
             From first knock to <span className="text-brand-strong">final payment.</span>
           </h2>
-          <p className="max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
+          <p data-reveal className="max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
             Five stages, one record. Here&apos;s how a roof moves through RoofX,
             and why nothing falls through the cracks between them.
           </p>
@@ -169,6 +174,7 @@ export default function HomeExplorer() {
 
         <div
           ref={rootRef}
+          data-reveal
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onFocusCapture={() => setPaused(true)}
@@ -185,22 +191,39 @@ export default function HomeExplorer() {
                     onClick={() => setActive(i)}
                     aria-expanded={selected}
                     aria-controls="explorer-panel"
-                    className="flex w-full items-baseline py-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    className="group flex w-full items-start gap-4 py-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
-                    <span className="min-w-0">
+                    <span
+                      className={cn(
+                        "mt-0.5 inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 font-mono text-xs font-medium transition-colors duration-200",
+                        selected
+                          ? "bg-brand text-white"
+                          : "bg-white/10 text-white/60 group-hover:bg-white/15 group-hover:text-white",
+                      )}
+                    >
+                      0{i + 1}
+                    </span>
+                    <span className="min-w-0 flex-1">
                       <span
                         className={cn(
                           "block text-lg font-bold transition-colors md:text-xl",
-                          selected ? "text-white" : "text-white/55 hover:text-white/85",
+                          selected ? "text-white" : "text-white/55 group-hover:text-white/85",
                         )}
                       >
                         {s.title}
                       </span>
-                      {selected && (
-                        <span className="mt-2 block text-base leading-relaxed text-white/70 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300">
-                          {s.body}
+                      <span
+                        className={cn(
+                          "grid transition-[grid-template-rows,opacity] duration-300 ease-out",
+                          selected ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+                        )}
+                      >
+                        <span className="overflow-hidden">
+                          <span className="mt-2 block text-base leading-relaxed text-white/75">
+                            {s.body}
+                          </span>
                         </span>
-                      )}
+                      </span>
                     </span>
                   </button>
                   {selected && (
@@ -219,7 +242,7 @@ export default function HomeExplorer() {
 
           <div
             id="explorer-panel"
-            className="relative isolate min-h-[420px] overflow-hidden rounded-[var(--round-xl)] bg-navy-900 lg:min-h-[520px]"
+            className="relative isolate min-h-[420px] overflow-hidden rounded-[var(--round-xl)] bg-navy-900 shadow-raised ring-1 ring-white/10 lg:min-h-[520px]"
           >
             {steps.map((s, i) => (
               <Image
@@ -229,26 +252,35 @@ export default function HomeExplorer() {
                 fill
                 sizes="(min-width: 1024px) 700px, 100vw"
                 className={cn(
-                  "-z-10 object-cover transition-opacity duration-400",
+                  "-z-10 object-cover transition-[opacity,transform] duration-700 ease-out",
                   s.photo.position ?? "object-center",
-                  i === active ? "opacity-100" : "opacity-0",
+                  i === active ? "scale-100 opacity-100" : "scale-[1.04] opacity-0",
                 )}
               />
             ))}
 
+            <span className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-navy-950/75 px-3 py-1 text-xs font-semibold text-white/90 ring-1 ring-white/15 backdrop-blur-md">
+              <span className="size-1.5 rounded-full bg-brand" aria-hidden />
+              Stage 0{active + 1} · {step.label}
+            </span>
+
             <div
               key={active}
-              className="absolute inset-x-4 bottom-4 rounded-2xl bg-white p-4 text-navy-950 shadow-raised sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[400px] sm:p-5 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-3 motion-safe:duration-300"
+              className="absolute inset-x-4 bottom-4 rounded-2xl bg-white/95 p-4 text-navy-950 shadow-raised ring-1 ring-navy-900/10 backdrop-blur-md sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[400px] sm:p-5 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-3 motion-safe:duration-300"
             >
               <div className="flex items-center justify-between gap-3">
                 <p className="text-sm font-bold">{step.card.heading}</p>
-                <p className="text-xs text-navy-900/70">{step.card.metric}</p>
+                <p className="inline-flex items-center gap-1.5 text-xs font-medium text-navy-900/70">
+                  <span className="size-1.5 rounded-full bg-public-success motion-safe:animate-pulse" aria-hidden />
+                  {step.card.metric}
+                </p>
               </div>
               <ul className="mt-3 space-y-2">
-                {step.card.rows.map((row) => (
+                {step.card.rows.map((row, rowIndex) => (
                   <li
                     key={row.title}
-                    className="flex items-center gap-3 rounded-lg bg-[var(--color-surface)] px-3 py-2.5"
+                    style={{ animationDelay: `${60 + rowIndex * 70}ms` }}
+                    className="flex items-center gap-3 rounded-lg bg-[var(--color-surface)] px-3 py-2.5 transition-colors hover:bg-white hover:ring-1 hover:ring-navy-900/10 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-1 motion-safe:duration-200 [animation-fill-mode:both]"
                   >
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-semibold">{row.title}</span>
